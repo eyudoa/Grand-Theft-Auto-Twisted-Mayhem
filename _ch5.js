@@ -1979,6 +1979,7 @@
     toast(L('任务完成：{0}  +${1}', m.title, m.reward || 0));
     CH5.mi++; CH5.si = 0;
     if (CH5.mi >= ch5RouteBase() + ch5RouteArr().length) { ch5ShowEndcard(CH5.route || 'good'); return; }
+    if (window.GMUpdate && window.GMUpdate.autoSave) { try { window.GMUpdate.autoSave(); } catch (e) {} }
     var nm = ch5MissionAt(CH5.mi);
     CH5.pendingHook = nm ? (nm.hook || nm.title) : '';
     if (CH5.hold < 1.15) CH5.hold = 1.15;
@@ -2366,12 +2367,18 @@
       setEndcard('第 五 章 完 成', '你 没 有 赢', 'ENDING · 葬潮');
       setObjective('第五章完成 · 你没有赢', '亚瑟死了。约翰和妮娜带着钱离开了。');
     }
-    var nc = document.getElementById('nextChapter'); if (nc) nc.style.display = 'none';
+    var nc = document.getElementById('nextChapter');
+    if (nc) {
+      if (typeof setNextChapter === 'function') setNextChapter('继续 · 第六章');
+      else nc.textContent = L('继续 · 第六章');
+      nc.style.display = 'inline-block';
+    }
     var ec = document.getElementById('endcard'); if (ec) ec.classList.add('on');
     if (document.pointerLockElement) document.exitPointerLock();
     if (typeof running !== 'undefined') running = false;
     if (typeof sfxClick === 'function') sfxClick();
     toast(L('第五章「葬潮」完成。'));
+    if (window.GMUpdate && window.GMUpdate.autoSave) { try { window.GMUpdate.autoSave(); } catch (e) {} }
     ch5Fade(0, CH5.fadeColor, 0.3);
   }
 

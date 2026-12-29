@@ -275,6 +275,7 @@
     if (S.si >= m.steps.length) {
       S.si = 0; S.mi++;
       if (S.mi >= S.missions.length) { ch6EndCard('bomb'); return; }
+      if (window.GMUpdate && window.GMUpdate.autoSave) { try { window.GMUpdate.autoSave(); } catch (e) {} }
     }
     enterStep();
   }
@@ -1955,6 +1956,7 @@
     var hud = document.getElementById('hud'); if (hud) hud.classList.remove('on');
     if (typeof running !== 'undefined') running = false;
     if (typeof sfxClick === 'function') sfxClick();
+    if (window.GMUpdate && window.GMUpdate.autoSave) { try { window.GMUpdate.autoSave(); } catch (e) {} }
   }
 
   window.ch6NextChapter = function () {

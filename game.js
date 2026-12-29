@@ -5682,7 +5682,7 @@ function updateCamera(dt) {
   camera.lookAt(look);
   if (typeof g10PostCamera === 'function') g10PostCamera(dt);
   /* 相机贴太近时隐藏主角，避免胸腔糊屏（室内固定显示） */
-  if (player.mesh) player.mesh.visible = player.inCar || !!(typeof G10 !== 'undefined' && G10 && G10.active) || camera.position.distanceTo(target) > 1.55;
+  if (player.mesh) player.mesh.visible = player.inCar || camera.position.distanceTo(target) > 1.55;
   camera.fov = video.fov;
   camera.updateProjectionMatrix();
 }
@@ -6456,6 +6456,7 @@ function updatePolice(dt) {
 /* ---------------- 伤害 ---------------- */
 var hurtFlash = 0;
 function damagePlayer(amount, reason) {
+  if (window.GMUpdate && window.GMUpdate.isGod && window.GMUpdate.isGod()) return;
   if (!player.alive) return;
   if (typeof ch5BlockPlayerDamage === 'function' && ch5BlockPlayerDamage(amount, reason)) return;
   if (typeof ch4DamageMul === 'function') amount *= ch4DamageMul();
@@ -8263,6 +8264,7 @@ function tryInteract() {
     var poi = nearDoorPOI();
     if (poi) { poi.act(); return; }
   }
+  if (window.GMUpdate && typeof window.GMUpdate._tryVendorAtInteract === 'function' && window.GMUpdate._tryVendorAtInteract()) return;
   var c = nearestCar(3.2);
   if (c) { enterCar(c); return; }
   toast('附近没有可互动的东西');
@@ -8846,7 +8848,7 @@ function endCine() {
   cine.removeEventListener('touchstart', endCine);
   cine.style.transition = 'opacity .8s';
   cine.style.opacity = 0;
-  setTimeout(function () { cine.classList.add('hidden'); cine.style.transition = ''; }, 820);
+  cineTimers.push(setTimeout(function () { cine.classList.add('hidden'); cine.style.transition = ''; }, 820));
 
   $('hud').classList.add('on');
   running = true; paused = false; started = true;
@@ -9202,8 +9204,8 @@ function bindMenu() {
     var act = b.getAttribute('data-act');
     for (var i = 0; i < nav.children.length; i++) nav.children[i].classList.toggle('sel', nav.children[i] === b);
     initAudio(); sfxClick();
-    if (act === 'start') startGame();
-    if (act === 'chapters') $('chapPanel').classList.remove('hidden');
+    if (act === 'start' || act === 'new') { if (window.GMUpdate && GMUpdate.startNewGame) GMUpdate.startNewGame(); else startGame(); }
+    if (act === 'continue') { if (window.GMUpdate && GMUpdate.continueGame) GMUpdate.continueGame(); }
     if (act === 'video') $('videoPanel').classList.remove('hidden');
     if (act === 'pad') $('padPanel').classList.remove('hidden');
   });
@@ -9238,7 +9240,7 @@ function bindMenu() {
   $('nextChapter').addEventListener('click', function () {
     initAudio(); sfxClick();
     if (chapter === 6 && typeof window.ch6NextChapter === 'function') { window.ch6NextChapter(); return; }
-    startGame(chapter >= 4 ? 5 : chapter + 1);
+    startGame(chapter + 1);
   });
 }
 
@@ -9590,6 +9592,7 @@ function ch2MissionDone() {
   sfxClick();
   CH2.mi++; CH2.si = 0;
   if (CH2.mi >= CH2_MISSIONS.length) { ch2Finale(); return; }
+  if (window.GMUpdate && window.GMUpdate.autoSave) { try { window.GMUpdate.autoSave(); } catch (e) {} }
   var nm = CH2_MISSIONS[CH2.mi];
   sayLater('新任务', nm.hook || nm.title, 4600, 1100);
   CH2.hold = Math.max(2.2, CH2.hold);
@@ -9665,6 +9668,7 @@ function ch2Finale() {
   if (document.pointerLockElement) document.exitPointerLock();
   running = false;
   sfxClick();
+  if (window.GMUpdate && window.GMUpdate.autoSave) { try { window.GMUpdate.autoSave(); } catch (e) {} }
 }
 
 /* 结局卡文字（序章 / 第一章 / 第二章共用）—— 记录原文，切换语言时重绘 */
@@ -10122,6 +10126,7 @@ function ch1MissionDone() {
   ch1PayMission(m);
   CH1.mi++; CH1.si = 0;
   if (CH1.mi >= CH1_MISSIONS.length) { ch1Finale(); return; }
+  if (window.GMUpdate && window.GMUpdate.autoSave) { try { window.GMUpdate.autoSave(); } catch (e) {} }
   var nm = CH1_MISSIONS[CH1.mi];
   sayLater1('新任务', nm.hook || nm.title, 4600, 1100);
   CH1.hold = Math.max(2.2, CH1.hold);
@@ -10196,6 +10201,7 @@ function ch1Finale() {
   if (document.pointerLockElement) document.exitPointerLock();
   running = false;
   sfxClick();
+  if (window.GMUpdate && window.GMUpdate.autoSave) { try { window.GMUpdate.autoSave(); } catch (e) {} }
 }
 /* =====================================================================
    g10：室内世界（四个家 / 裁缝铺 / 潮汐酒吧 / 拍卖行 / 镇政厅）
@@ -11660,7 +11666,7 @@ function g10ApplyLights(it) {
     } else { pool[i].intensity = 0; pool[i].color.setHex(0xffb066); pool[i].distance = 26; }
   }
 }
-function g10Enter(id) {
+function g10Enter(id, spawnX, spawnZ) {
   var it = G10.IT[id];
   if (!it || G10.active || G10.enterCd > 0 || !player.alive) return;
   G10.enterCd = 0.7;
@@ -11672,7 +11678,8 @@ function g10Enter(id) {
     G10.active = it; G10.activeT = 0; it.entered = true;
     colliders.length = 0;
     for (var i = 0; i < it.colliders.length; i++) colliders.push(it.colliders[i]);
-    player.pos.set(it.ox + it.spawn.x, 0, it.oz + it.spawn.z);
+    var hasSpawn = (typeof spawnX === 'number' && typeof spawnZ === 'number');
+    player.pos.set(hasSpawn ? spawnX : it.ox + it.spawn.x, 0, hasSpawn ? spawnZ : it.oz + it.spawn.z);
     player.vy = 0; player.onGround = true;
     player.yaw = Math.PI; player.walking = 0; player.speedNow = 0;
     G10.knock.t = 0;
@@ -11685,7 +11692,7 @@ function g10Enter(id) {
     G10.prevCamDist = camDist; camDist = Math.min(camDist, 3.5);
     G10.prevSun = (typeof g13SunIntensity === 'function') ? g13SunIntensity() : g11LightCfg().sun;
     if (sunLight) sunLight.intensity = G10.prevSun * 0.12;
-    camera.position.set(it.ox + it.spawn.x, 2.05, it.oz + it.spawn.z + 2.6);
+    camera.position.set(player.pos.x, 2.05, player.pos.z + 2.6);
     g10ApplyLights(it);
     hideHint();
     initAudio(); sfxClick();
@@ -15934,6 +15941,7 @@ if (typeof LANG_HOOKS !== 'undefined') LANG_HOOKS.push(function () { if (typeof 
     toast(L('任务完成：{0}  +${1}', L(m.title), m.reward || 0));
     CH3.mi++; CH3.si = 0;
     if (CH3.mi >= CH3_MISSIONS.length) { ch3Finale(); return; }
+    if (window.GMUpdate && window.GMUpdate.autoSave) { try { window.GMUpdate.autoSave(); } catch (e) {} }
     var nm = CH3_MISSIONS[CH3.mi];
     CH3.pendingHook = nm.hook || nm.title;
     CH3.hold = Math.max(CH3.hold, 1.0);
@@ -16062,6 +16070,7 @@ if (typeof LANG_HOOKS !== 'undefined') LANG_HOOKS.push(function () { if (typeof 
     if (document.pointerLockElement) document.exitPointerLock();
     running = false;
     if (typeof sfxClick === 'function') sfxClick();
+    if (window.GMUpdate && window.GMUpdate.autoSave) { try { window.GMUpdate.autoSave(); } catch (e) {} }
   }
 
   /* ---------------- 對外掛鉤 ---------------- */
@@ -20524,6 +20533,7 @@ G.g14 = {
     toast(L('任务完成：{0}  +${1}', L(m.title), m.reward || 0));
     CH4.mi++; CH4.si = 0;
     if (CH4.mi >= CH4_MISSIONS.length) { ch4Finale(); return; }
+    if (window.GMUpdate && window.GMUpdate.autoSave) { try { window.GMUpdate.autoSave(); } catch (e) {} }
     var nm = CH4_MISSIONS[CH4.mi];
     CH4.pendingHook = nm.hook || nm.title;
     CH4.hold = Math.max(CH4.hold, 1.0);
@@ -21265,11 +21275,13 @@ G.g14 = {
     if ($('statKill')) $('statKill').textContent = kills;
     if ($('statWant')) $('statWant').textContent = Math.floor(wanted);
     setEndcard('第 四 章 完 成', '逆 潮', 'AGAINST THE TIDE · 潮水将至');
-    $('nextChapter').style.display = 'none';
+    setNextChapter('继续 · 第五章');
+    $('nextChapter').style.display = 'inline-block';
     $('endcard').classList.add('on');
     if (document.pointerLockElement) document.exitPointerLock();
     running = false;
     if (typeof sfxClick === 'function') sfxClick();
+    if (window.GMUpdate && window.GMUpdate.autoSave) { try { window.GMUpdate.autoSave(); } catch (e) {} }
   }
 
   /* ---------------- 對外掛鉤 ---------------- */
