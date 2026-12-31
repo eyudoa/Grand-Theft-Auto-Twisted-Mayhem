@@ -1,0 +1,4373 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GTA: Twisted Mayhem 啟動器</title>
+<style>
+  :root {
+    --bg: #07080b;
+    --bg-soft: #0c0e13;
+    --panel: rgba(18, 20, 27, 0.88);
+    --panel-strong: #14171f;
+    --border: rgba(255, 255, 255, 0.085);
+    --border-strong: rgba(255, 255, 255, 0.15);
+    --text: #f5f0e6;
+    --muted: #9c9b97;
+    --dim: #6f6e6b;
+    --accent: #ff9d2e;
+    --accent-bright: #ffc46b;
+    --accent-soft: rgba(255, 157, 46, 0.14);
+    --good: #5fd58b;
+    --good-soft: rgba(95, 213, 139, 0.13);
+    --bad: #ff6f6f;
+    --bad-soft: rgba(255, 111, 111, 0.12);
+    --radius: 18px;
+    --font-ui: "Microsoft JhengHei UI", "Microsoft YaHei UI", "Segoe UI", "Noto Sans TC", sans-serif;
+    --font-display: "Bahnschrift", "Arial Narrow", "Microsoft JhengHei UI", sans-serif;
+    --font-mono: "Cascadia Mono", "Consolas", "Microsoft JhengHei UI", monospace;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-ui);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background:
+      radial-gradient(900px 520px at 88% -8%, rgba(255, 137, 42, 0.18), transparent 62%),
+      radial-gradient(700px 520px at 8% 108%, rgba(255, 175, 74, 0.09), transparent 60%),
+      linear-gradient(160deg, #0a0b10 0%, #07080b 55%, #090a0e 100%);
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.28;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(circle at 50% 38%, black, transparent 82%);
+    -webkit-mask-image: radial-gradient(circle at 50% 38%, black, transparent 82%);
+    z-index: 0;
+  }
+
+  button, input, select { font: inherit; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 238px minmax(0, 1fr);
+    min-height: 100vh;
+  }
+
+  /* ===== Sidebar ===== */
+  .sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    padding: 26px 18px 20px;
+    background: rgba(8, 9, 13, 0.82);
+    border-right: 1px solid var(--border);
+    backdrop-filter: blur(18px);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 2px 6px;
+  }
+
+  .brand-logo {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    object-fit: cover;
+    border: 1px solid rgba(255, 190, 96, 0.45);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(255, 157, 46, 0.08);
+    flex: 0 0 auto;
+  }
+
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 17px;
+    line-height: 1.08;
+    letter-spacing: 0.055em;
+    font-weight: 700;
+    color: #fff4de;
+    text-transform: uppercase;
+  }
+
+  .brand-name span {
+    display: block;
+    color: var(--accent);
+    font-size: 11px;
+    letter-spacing: 0.24em;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  .nav-label {
+    padding: 0 12px;
+    font-size: 10px;
+    letter-spacing: 0.22em;
+    color: var(--dim);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: -14px;
+  }
+
+  .nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .nav-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 12px 12px;
+    border-radius: 13px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    text-align: left;
+    transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  }
+
+  .nav-item:hover {
+    background: rgba(255, 255, 255, 0.045);
+    color: var(--text);
+  }
+
+  .nav-item.active {
+    background: linear-gradient(120deg, rgba(255, 157, 46, 0.18), rgba(255, 157, 46, 0.055));
+    border-color: rgba(255, 172, 74, 0.34);
+    color: #fff7ea;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 22px rgba(0, 0, 0, 0.22);
+  }
+
+  .nav-item.active::before {
+    content: "";
+    position: absolute;
+    left: -1px;
+    top: 13px;
+    bottom: 13px;
+    width: 3px;
+    border-radius: 0 4px 4px 0;
+    background: var(--accent);
+    box-shadow: 0 0 12px rgba(255, 157, 46, 0.7);
+  }
+
+  .nav-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: rgba(255, 255, 255, 0.055);
+    color: inherit;
+    flex: 0 0 auto;
+  }
+
+  .nav-item.active .nav-icon {
+    background: rgba(255, 157, 46, 0.2);
+    color: var(--accent-bright);
+  }
+
+  .nav-icon svg { width: 18px; height: 18px; display: block; }
+
+  .nav-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .nav-text strong { font-size: 14px; font-weight: 700; letter-spacing: 0.02em; }
+  .nav-text small { font-size: 11px; color: var(--dim); font-weight: 400; }
+  .nav-item.active .nav-text small { color: rgba(255, 226, 190, 0.62); }
+
+  .sidebar-spacer { flex: 1 1 auto; }
+
+  .service-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 12px;
+    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--border);
+  }
+
+  .service-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-top: 4px;
+    background: var(--dim);
+    flex: 0 0 auto;
+    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.04);
+  }
+
+  .service-dot.online {
+    background: var(--good);
+    box-shadow: 0 0 0 4px rgba(95, 213, 139, 0.12), 0 0 12px rgba(95, 213, 139, 0.5);
+  }
+
+  .service-dot.offline {
+    background: var(--bad);
+    box-shadow: 0 0 0 4px rgba(255, 111, 111, 0.12);
+  }
+
+  .service-copy { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .service-copy strong { font-size: 12px; font-weight: 600; color: #dcd8ce; }
+  .service-copy span { font-size: 10.5px; color: var(--dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .launcher-ver {
+    padding: 0 6px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--dim);
+  }
+
+  /* ===== Main ===== */
+  .main {
+    min-width: 0;
+    padding: 30px 40px 48px;
+  }
+
+  .main-inner {
+    max-width: 1020px;
+    margin: 0 auto;
+  }
+
+  .topbar {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+
+  .topbar-left { min-width: 0; }
+
+  .topbar-kicker {
+    font-family: var(--font-display);
+    font-size: 10.5px;
+    letter-spacing: 0.25em;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 7px;
+  }
+
+  .topbar h1 {
+    margin: 0;
+    font-size: 26px;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    font-weight: 700;
+    color: #fdf8ee;
+  }
+
+  .topbar-sub {
+    margin: 6px 0 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .topbar-right {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 4px;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.035);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: #c9c5bc;
+    white-space: nowrap;
+  }
+
+  .chip.accent {
+    color: var(--accent-bright);
+    border-color: rgba(255, 157, 46, 0.3);
+    background: rgba(255, 157, 46, 0.1);
+  }
+
+  .lang-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 9px 0 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--muted);
+    transition: border-color 0.16s ease, background 0.16s ease;
+  }
+
+  .lang-wrap:hover {
+    border-color: rgba(255, 157, 46, 0.45);
+    background: rgba(255, 157, 46, 0.08);
+  }
+
+  .lang-wrap svg {
+    width: 13px;
+    height: 13px;
+    flex: 0 0 auto;
+    pointer-events: none;
+  }
+
+  .lang-wrap::after {
+    content: "";
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    width: 5px;
+    height: 5px;
+    border-right: 1.5px solid var(--muted);
+    border-bottom: 1.5px solid var(--muted);
+    transform: translateY(-70%) rotate(45deg);
+    pointer-events: none;
+  }
+
+  .lang-select {
+    appearance: none;
+    -webkit-appearance: none;
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: #e9e3d8;
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    height: 26px;
+    padding: 0 15px 0 0;
+    cursor: pointer;
+  }
+
+  .lang-select option {
+    background: #14171f;
+    color: #f5f0e6;
+  }
+
+  .view { display: none; animation: viewIn 0.24s ease both; }
+  .view.active { display: block; }
+
+  @keyframes viewIn {
+    from { opacity: 0; transform: translateY(7px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== Hero ===== */
+  .hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(210px, 0.75fr);
+    align-items: center;
+    gap: 18px;
+    overflow: hidden;
+    padding: 28px 30px;
+    margin-bottom: 16px;
+    border-radius: 22px;
+    border: 1px solid rgba(255, 177, 82, 0.22);
+    background:
+      radial-gradient(440px 240px at 86% 14%, rgba(255, 160, 54, 0.28), transparent 68%),
+      linear-gradient(120deg, rgba(255, 157, 46, 0.13), rgba(17, 19, 25, 0.92) 52%, rgba(10, 11, 15, 0.96));
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  }
+
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -70px;
+    bottom: -110px;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 179, 85, 0.13);
+    box-shadow: 0 0 0 32px rgba(255, 179, 85, 0.035), 0 0 0 64px rgba(255, 179, 85, 0.02);
+    pointer-events: none;
+  }
+
+  .hero-copy { position: relative; z-index: 1; }
+
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: 10.5px;
+    letter-spacing: 0.24em;
+    color: var(--accent-bright);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+
+  .hero h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(34px, 4.1vw, 49px);
+    line-height: 0.98;
+    letter-spacing: 0.015em;
+    font-weight: 800;
+    color: #fff8ea;
+    text-transform: uppercase;
+    text-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .hero h2 span {
+    background: linear-gradient(180deg, #ffd28a 0%, #ff9d2e 62%, #dd6c18 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero-sub {
+    margin: 13px 0 17px;
+    max-width: 540px;
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: #c3bfb6;
+  }
+
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 7px;
+    font-size: 11px;
+    color: #e4dfd4;
+    background: rgba(255, 255, 255, 0.055);
+    border: 1px solid rgba(255, 255, 255, 0.085);
+    letter-spacing: 0.03em;
+  }
+
+  .hero-art {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    min-height: 180px;
+  }
+
+  .hero-art img {
+    width: min(190px, 100%);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 30px;
+    border: 1px solid rgba(255, 191, 102, 0.5);
+    transform: rotate(2.5deg);
+    box-shadow: 0 24px 46px rgba(0, 0, 0, 0.55), 0 0 0 8px rgba(255, 157, 46, 0.06), 0 0 60px rgba(255, 138, 30, 0.2);
+  }
+
+  /* ===== Info cards ===== */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .info-card {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    padding: 15px 16px;
+    border-radius: 15px;
+    border: 1px solid var(--border);
+    background: rgba(17, 19, 25, 0.72);
+  }
+
+  .info-label {
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    color: var(--dim);
+    font-weight: 600;
+  }
+
+  .info-card strong {
+    font-size: 14px;
+    font-weight: 700;
+    color: #f2ede2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .info-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .info-card.good strong { color: var(--good); }
+  .info-card.bad strong { color: var(--bad); }
+
+  /* ===== Panels ===== */
+  .panel {
+    padding: 21px 22px;
+    margin-bottom: 16px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--panel);
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(10px);
+  }
+
+  .panel.small-panel { padding-bottom: 18px; }
+
+  .panel-head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    margin-bottom: 15px;
+  }
+
+  .section-kicker {
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 5px;
+  }
+
+  .panel h3 {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.25;
+    font-weight: 700;
+    color: #f8f2e7;
+  }
+
+  .hint-chip, .status-chip {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .status-chip.on {
+    color: var(--good);
+    background: var(--good-soft);
+    border-color: rgba(95, 213, 139, 0.26);
+  }
+
+  .status-chip.off {
+    color: #bfb9ad;
+  }
+
+  .status-chip.warn {
+    color: var(--bad);
+    background: var(--bad-soft);
+    border-color: rgba(255, 111, 111, 0.25);
+  }
+
+  .status-chip.update {
+    color: var(--accent-bright);
+    background: var(--accent-soft);
+    border-color: rgba(255, 157, 46, 0.28);
+  }
+
+  .field-label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .path-row {
+    display: flex;
+    gap: 9px;
+    align-items: stretch;
+  }
+
+  .path-row input {
+    flex: 1 1 auto;
+    min-width: 0;
+    height: 43px;
+    padding: 0 13px;
+    border-radius: 11px;
+    border: 1px solid var(--border-strong);
+    background: rgba(6, 7, 10, 0.72);
+    color: #f0eadf;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+  }
+
+  .path-row input::placeholder { color: #605f5c; }
+
+  .path-row input:focus {
+    border-color: rgba(255, 157, 46, 0.65);
+    box-shadow: 0 0 0 3px rgba(255, 157, 46, 0.12);
+    background: rgba(6, 7, 10, 0.9);
+  }
+
+  .actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    margin-top: 13px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: 40px;
+    padding: 0 16px;
+    border-radius: 11px;
+    border: 1px solid var(--border-strong);
+    background: rgba(255, 255, 255, 0.055);
+    color: #e9e3d8;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+    white-space: nowrap;
+  }
+
+  .btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.24);
+    transform: translateY(-1px);
+  }
+
+  .btn:active:not(:disabled) { transform: translateY(0); }
+
+  .btn:disabled {
+    opacity: 0.42;
+  }
+
+  .btn.primary {
+    border-color: rgba(255, 188, 96, 0.62);
+    background: linear-gradient(180deg, #ffb553 0%, #ff8f21 100%);
+    color: #201204;
+    box-shadow: 0 10px 24px rgba(255, 139, 30, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+  }
+
+  .btn.primary:hover:not(:disabled) {
+    background: linear-gradient(180deg, #ffc36d 0%, #ff9d2e 100%);
+    border-color: rgba(255, 214, 150, 0.8);
+    box-shadow: 0 13px 30px rgba(255, 139, 30, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  }
+
+  .btn.ghost {
+    background: rgba(255, 255, 255, 0.035);
+  }
+
+  .btn.subtle {
+    background: transparent;
+    color: var(--muted);
+    border-color: var(--border);
+  }
+
+  .btn.subtle:hover:not(:disabled) { color: var(--text); }
+
+  .btn.danger {
+    border-color: rgba(255, 111, 111, 0.42);
+    background: rgba(255, 111, 111, 0.09);
+    color: #ffb9b9;
+  }
+
+  .btn.danger:hover:not(:disabled) {
+    background: rgba(255, 111, 111, 0.17);
+    border-color: rgba(255, 111, 111, 0.7);
+    box-shadow: 0 10px 22px rgba(255, 80, 80, 0.14);
+  }
+
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(3, 4, 6, 0.82);
+  }
+
+  .modal-card {
+    width: min(520px, 100%);
+    padding: 24px 24px 20px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 111, 111, 0.28);
+    background: linear-gradient(180deg, rgba(24, 19, 20, 0.98), rgba(12, 11, 13, 0.98));
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .modal-card h3 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    line-height: 1.3;
+    color: #fff3ea;
+  }
+
+  .modal-desc {
+    margin: 0 0 14px;
+    font-size: 13px;
+    line-height: 1.65;
+    color: var(--muted);
+  }
+
+  .modal-path {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-bottom: 13px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .modal-path code {
+    display: block;
+    padding: 9px 11px;
+    border-radius: 9px;
+    border: 1px solid var(--border);
+    background: rgba(0, 0, 0, 0.35);
+    color: #f0eadf;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+
+  .modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 17px;
+  }
+
+  .btn.big {
+    height: 43px;
+    padding: 0 22px;
+    font-size: 13.5px;
+  }
+
+  .btn.small { height: 34px; padding: 0 13px; font-size: 12px; }
+
+  .btn .spinner {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 0, 0, 0.25);
+    border-top-color: currentColor;
+    animation: spin 0.75s linear infinite;
+    display: none;
+  }
+
+  .btn.loading .spinner { display: inline-block; }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .btn-icon { width: 16px; height: 16px; flex: 0 0 auto; }
+
+  .alert {
+    margin-top: 12px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 12px;
+    line-height: 1.55;
+    border: 1px solid rgba(255, 111, 111, 0.24);
+    background: var(--bad-soft);
+    color: #ffb3b3;
+  }
+
+  .hidden { display: none !important; }
+
+  /* ===== Progress ===== */
+  .progress-panel {
+    border-color: rgba(255, 174, 75, 0.24);
+    background:
+      radial-gradient(340px 180px at 95% 0%, rgba(255, 157, 46, 0.09), transparent 70%),
+      var(--panel);
+  }
+
+  .progress-panel.done {
+    border-color: rgba(95, 213, 139, 0.26);
+    background:
+      radial-gradient(340px 180px at 95% 0%, rgba(95, 213, 139, 0.08), transparent 70%),
+      var(--panel);
+  }
+
+  .progress-panel.error {
+    border-color: rgba(255, 111, 111, 0.28);
+  }
+
+  .progress-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+
+  .progress-title-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-bottom: 5px;
+  }
+
+  .progress-title-row h3 { font-size: 16px; }
+
+  .phase-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #2a1604;
+    background: var(--accent-bright);
+  }
+
+  .phase-chip.installing { background: #ffd28a; color: #2d1805; }
+  .phase-chip.done { background: var(--good); color: #062312; }
+  .phase-chip.error { background: var(--bad); color: #2a0606; }
+
+  .progress-sub {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+
+  .pct {
+    font-family: var(--font-display);
+    font-size: 32px;
+    line-height: 1;
+    font-weight: 700;
+    color: #ffe1ae;
+    letter-spacing: 0.01em;
+    flex: 0 0 auto;
+  }
+
+  .progress-panel.done .pct { color: var(--good); }
+  .progress-panel.error .pct { color: var(--bad); }
+
+  .progress-track {
+    height: 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.075);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.045);
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #ff8d21, #ffc56e);
+    box-shadow: 0 0 16px rgba(255, 157, 46, 0.44);
+    transition: width 0.28s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-fill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.35) 50%, transparent 80%);
+    transform: translateX(-100%);
+    animation: shimmer 1.7s ease-in-out infinite;
+  }
+
+  .progress-panel.done .progress-fill {
+    background: linear-gradient(90deg, #39b96d, #7ee2a3);
+    box-shadow: 0 0 16px rgba(95, 213, 139, 0.35);
+  }
+
+  .progress-panel.done .progress-fill::after { display: none; }
+
+  .progress-panel.error .progress-fill {
+    background: linear-gradient(90deg, #c94d4d, #ff8585);
+    box-shadow: none;
+  }
+
+  .progress-panel.error .progress-fill::after { display: none; }
+
+  @keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(220%); }
+  }
+
+  .progress-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 10px;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .progress-meta code, .kv-list code {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: #d6d0c4;
+    overflow-wrap: anywhere;
+  }
+
+  .progress-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border);
+  }
+
+  .integrity-report {
+    margin-top: 11px;
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--dim);
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+  }
+
+  .integrity-report strong { color: var(--text); }
+
+  /* ===== Launch view ===== */
+  .launch-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 26px;
+    padding: 26px 28px;
+    border-color: rgba(255, 177, 82, 0.2);
+    background:
+      radial-gradient(420px 220px at 88% 10%, rgba(255, 157, 46, 0.18), transparent 70%),
+      linear-gradient(120deg, rgba(255, 157, 46, 0.08), rgba(17, 19, 25, 0.9) 48%, rgba(10, 11, 15, 0.96));
+  }
+
+  .launch-copy h2 {
+    margin: 0 0 8px;
+    font-size: 30px;
+    letter-spacing: 0.02em;
+    color: #fff8ea;
+  }
+
+  .launch-copy p {
+    margin: 0;
+    max-width: 520px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #bdb8ad;
+  }
+
+  .launch-copy p code {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent-bright);
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: rgba(255, 157, 46, 0.11);
+  }
+
+  .launch-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 17px;
+  }
+
+  .launch-btn {
+    min-width: 150px;
+    height: 46px;
+    font-size: 14px;
+  }
+
+  .launch-logo {
+    width: 122px;
+    height: 122px;
+    object-fit: cover;
+    border-radius: 24px;
+    border: 1px solid rgba(255, 191, 102, 0.45);
+    transform: rotate(2.5deg);
+    box-shadow: 0 18px 34px rgba(0, 0, 0, 0.45), 0 0 40px rgba(255, 138, 30, 0.15);
+    flex: 0 0 auto;
+  }
+
+  .game-meta {
+    margin-top: 11px;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--dim);
+    overflow-wrap: anywhere;
+  }
+
+  .game-meta.ok { color: #9bd9b2; }
+  .game-meta.bad { color: #ffabab; }
+
+  /* ===== Mod installation guide ===== */
+  .mods-panel { border-color: rgba(255, 157, 46, 0.16); }
+
+  .mods-lead {
+    margin: 0 0 12px;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: #bdb8ad;
+  }
+
+  .mods-panel code {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--accent-bright);
+    padding: 1px 5px;
+    border-radius: 5px;
+    background: rgba(255, 157, 46, 0.1);
+    overflow-wrap: anywhere;
+  }
+
+  .mods-path-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: rgba(6, 7, 10, 0.45);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  .mods-path-row code {
+    font-family: var(--font-mono);
+    color: #d6d0c4;
+    background: transparent;
+    padding: 0;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+  }
+
+  .mods-steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 9px;
+    counter-reset: modstep;
+  }
+
+  .mods-steps li {
+    position: relative;
+    padding: 11px 13px 11px 42px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.025);
+    counter-increment: modstep;
+  }
+
+  .mods-steps li::before {
+    content: counter(modstep);
+    position: absolute;
+    left: 12px;
+    top: 11px;
+    width: 21px;
+    height: 21px;
+    border-radius: 7px;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    color: #2a1604;
+    background: var(--accent-bright);
+  }
+
+  .mods-steps strong {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 12.5px;
+    color: #f0eadf;
+  }
+
+  .mods-steps p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.65;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+
+  .mods-note {
+    margin: 12px 0 0;
+    font-size: 11px;
+    line-height: 1.55;
+    color: var(--dim);
+  }
+
+  .kv-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .kv-list > div {
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    font-size: 12px;
+  }
+
+  .kv-list > div > span:first-child { color: var(--dim); }
+  .kv-list > div > span:last-child { color: #c6c1b7; }
+
+  /* ===== Official Mod Workshop ===== */
+  .workshop-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    overflow: hidden;
+    padding: 22px 24px;
+    margin-bottom: 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 177, 82, 0.24);
+    background:
+      radial-gradient(360px 200px at 88% 12%, rgba(255, 160, 54, 0.24), transparent 68%),
+      linear-gradient(120deg, rgba(255, 157, 46, 0.12), rgba(17, 19, 25, 0.94) 55%, rgba(10, 11, 15, 0.97));
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  .workshop-banner h2 {
+    margin: 0 0 6px;
+    font-size: 24px;
+    line-height: 1.2;
+    color: #fdf8ee;
+  }
+
+  .workshop-banner p {
+    margin: 0;
+    max-width: 640px;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: #c3bfb6;
+  }
+
+  .workshop-banner-icon {
+    width: 64px;
+    height: 64px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    border-radius: 18px;
+    border: 1px solid rgba(255, 190, 96, 0.4);
+    background: linear-gradient(145deg, rgba(255, 180, 80, 0.22), rgba(255, 130, 20, 0.06));
+    color: var(--accent-bright);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+  }
+
+  .workshop-banner-icon svg { width: 30px; height: 30px; }
+
+  .workshop-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 12px;
+  }
+
+  .workshop-search {
+    position: relative;
+    flex: 1 1 240px;
+    min-width: 180px;
+  }
+
+  .workshop-search svg {
+    position: absolute;
+    left: 12px;
+    top: 50%;
+    width: 15px;
+    height: 15px;
+    transform: translateY(-50%);
+    color: var(--dim);
+    pointer-events: none;
+  }
+
+  .workshop-search input {
+    width: 100%;
+    height: 40px;
+    padding: 0 12px 0 35px;
+    border-radius: 11px;
+    border: 1px solid var(--border-strong);
+    background: rgba(6, 7, 10, 0.72);
+    color: #f0eadf;
+    font-size: 12.5px;
+    outline: none;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+  }
+
+  .workshop-search input::placeholder { color: #66645f; }
+
+  .workshop-search input:focus {
+    border-color: rgba(255, 157, 46, 0.65);
+    box-shadow: 0 0 0 3px rgba(255, 157, 46, 0.12);
+    background: rgba(6, 7, 10, 0.9);
+  }
+
+  .workshop-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+
+  .filter-chip {
+    display: inline-flex;
+    align-items: center;
+    height: 30px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.035);
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+  }
+
+  .filter-chip:hover {
+    color: var(--text);
+    border-color: rgba(255, 255, 255, 0.2);
+  }
+
+  .filter-chip.active {
+    color: var(--accent-bright);
+    border-color: rgba(255, 157, 46, 0.4);
+    background: var(--accent-soft);
+  }
+
+  .workshop-warning {
+    margin: 0 0 14px;
+    padding: 11px 13px;
+    border-radius: 11px;
+    border: 1px solid rgba(255, 177, 82, 0.3);
+    background: rgba(255, 157, 46, 0.1);
+    color: #ffd7a3;
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .workshop-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  .mod-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 17px 18px;
+    border-radius: 17px;
+    border: 1px solid var(--border);
+    background: rgba(17, 19, 26, 0.82);
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+    transition: border-color 0.16s ease, transform 0.16s ease;
+  }
+
+  .mod-card:hover {
+    border-color: rgba(255, 157, 46, 0.24);
+    transform: translateY(-1px);
+  }
+
+  .mod-card.installed { border-color: rgba(95, 213, 139, 0.24); }
+
+  .mod-card-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 11px;
+  }
+
+  .mod-icon {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 auto;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    border: 1px solid rgba(255, 190, 96, 0.28);
+    background: linear-gradient(145deg, rgba(255, 174, 72, 0.2), rgba(255, 130, 20, 0.045));
+    color: var(--accent-bright);
+    font-family: var(--font-display);
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+  }
+
+  .mod-card.installed .mod-icon {
+    border-color: rgba(95, 213, 139, 0.28);
+    background: linear-gradient(145deg, rgba(95, 213, 139, 0.2), rgba(95, 213, 139, 0.04));
+    color: #a9e9c0;
+  }
+
+  .mod-title-block { flex: 1 1 auto; min-width: 0; }
+
+  .mod-name {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.35;
+    font-weight: 700;
+    color: #f8f2e7;
+    overflow-wrap: anywhere;
+  }
+
+  .mod-author {
+    margin-top: 3px;
+    font-size: 11.5px;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+
+  .mod-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+
+  .mod-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 8px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.035);
+    color: #c7c2b8;
+    font-size: 10.5px;
+    white-space: nowrap;
+  }
+
+  .mod-pill.official {
+    color: var(--accent-bright);
+    border-color: rgba(255, 157, 46, 0.3);
+    background: rgba(255, 157, 46, 0.1);
+  }
+
+  .mod-summary {
+    margin: 0 0 10px;
+    font-size: 12.5px;
+    line-height: 1.65;
+    color: #c8c3b8;
+    overflow-wrap: anywhere;
+  }
+
+  .mod-details {
+    margin-bottom: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.022);
+  }
+
+  .mod-details summary {
+    cursor: pointer;
+    padding: 8px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--muted);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .mod-details summary::-webkit-details-marker { display: none; }
+
+  .mod-details summary::after {
+    content: "+";
+    color: var(--accent);
+    font-size: 15px;
+    line-height: 1;
+  }
+
+  .mod-details[open] summary::after { content: "−"; }
+
+  .mod-details-body {
+    padding: 0 10px 10px;
+    font-size: 11.5px;
+    line-height: 1.68;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+  }
+
+  .mod-details-body p { margin: 0 0 8px; }
+  .mod-details-body p:last-child { margin-bottom: 0; }
+  .mod-details-body strong { display: block; margin-bottom: 2px; color: #ddd7cb; font-size: 11px; }
+
+  .mod-card-foot {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+
+  .mod-card-foot .btn { height: 34px; padding: 0 13px; font-size: 12px; }
+
+  .mod-card-foot .status-chip { margin-left: auto; }
+
+  /* ===== Game version picker ===== */
+  .version-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+    gap: 14px;
+    margin-bottom: 4px;
+  }
+
+  .version-card .mod-icon {
+    font-size: 11px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  .mod-card.version-card {
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .mod-card.version-card:focus-visible {
+    outline: 2px solid rgba(255, 157, 46, 0.58);
+    outline-offset: 2px;
+  }
+
+  .mod-card.version-card.selected {
+    border-color: rgba(255, 157, 46, 0.58);
+    background: linear-gradient(155deg, rgba(255, 157, 46, 0.11), rgba(17, 19, 26, 0.88));
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  }
+
+  .mod-card.version-card.legacy .mod-icon {
+    border-color: rgba(205, 197, 184, 0.25);
+    background: linear-gradient(145deg, rgba(205, 197, 184, 0.14), rgba(205, 197, 184, 0.025));
+    color: #d7d0c2;
+  }
+
+  .mod-card.version-card.selected.legacy .mod-icon {
+    border-color: rgba(255, 157, 46, 0.4);
+    background: linear-gradient(145deg, rgba(255, 174, 72, 0.18), rgba(255, 130, 20, 0.04));
+    color: var(--accent-bright);
+  }
+
+  .mod-card.version-card.missing .mod-icon {
+    opacity: 0.45;
+  }
+
+  .mod-card.version-card.disabled {
+    opacity: 0.62;
+    cursor: default;
+    transform: none;
+  }
+
+  .version-check {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--muted);
+    font-size: 10.5px;
+    white-space: nowrap;
+  }
+
+  .version-card.selected .version-check {
+    color: #ffd7a3;
+    border-color: rgba(255, 157, 46, 0.38);
+    background: rgba(255, 157, 46, 0.12);
+  }
+
+  .version-card .mod-card-foot .mod-pill {
+    white-space: normal;
+  }
+
+  .workshop-empty {
+    margin-bottom: 16px;
+    padding: 26px 18px;
+    text-align: center;
+    border-radius: 15px;
+    border: 1px dashed var(--border-strong);
+    background: rgba(255, 255, 255, 0.02);
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.6;
+  }
+
+  .workshop-footnote {
+    margin: 0 0 16px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.025);
+    font-size: 11.5px;
+    line-height: 1.65;
+    color: var(--dim);
+  }
+
+  .workshop-footnote strong { color: #c9c4ba; font-weight: 600; }
+
+  /* ===== Footer / toast / offline ===== */
+  .footnote {
+    margin-top: 20px;
+    text-align: center;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    color: #51504d;
+  }
+
+  .toast {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 50;
+    max-width: min(380px, calc(100vw - 48px));
+    padding: 12px 15px;
+    border-radius: 12px;
+    border: 1px solid var(--border-strong);
+    background: rgba(20, 22, 29, 0.96);
+    color: #f2ede3;
+    font-size: 12.5px;
+    line-height: 1.5;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  .toast.show { opacity: 1; transform: translateY(0); }
+  .toast.success { border-color: rgba(95, 213, 139, 0.4); color: #c3f0d2; }
+  .toast.error { border-color: rgba(255, 111, 111, 0.42); color: #ffc0c0; }
+
+  .offline-banner {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    padding: 10px 16px;
+    background: #4a1414;
+    border-bottom: 1px solid rgba(255, 130, 130, 0.35);
+    color: #ffd0d0;
+    font-size: 12.5px;
+    text-align: center;
+    line-height: 1.5;
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 980px) {
+    .app { grid-template-columns: 196px minmax(0, 1fr); }
+    .sidebar { padding: 22px 12px 16px; }
+    .main { padding: 24px 24px 40px; }
+    .hero { grid-template-columns: minmax(0, 1fr) 170px; padding: 24px; }
+    .hero-art img { width: 150px; border-radius: 24px; }
+    .brand-name { font-size: 15px; }
+  }
+
+  @media (max-width: 760px) {
+    .app { display: block; }
+    .sidebar {
+      position: static;
+      height: auto;
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-right: 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand { flex: 1 1 auto; }
+    .brand-logo { width: 44px; height: 44px; border-radius: 12px; }
+    .nav-label, .sidebar-spacer, .launcher-ver { display: none; }
+    .nav { flex-direction: row; order: 3; width: 100%; }
+    .nav-item { padding: 9px 11px; }
+    .nav-text small { display: none; }
+    .service-card { padding: 8px 10px; }
+    .service-copy span { display: none; }
+    .main { padding: 20px 16px 36px; }
+    .topbar { align-items: flex-start; flex-direction: column; gap: 10px; }
+    .topbar h1 { font-size: 22px; }
+    .topbar-right { padding-bottom: 0; justify-content: flex-start; }
+    .hero { grid-template-columns: 1fr; padding: 22px; }
+    .hero-art { display: none; }
+    .info-grid { grid-template-columns: 1fr; }
+    .launch-hero { padding: 22px; }
+    .launch-logo { display: none; }
+    .kv-list > div { grid-template-columns: 1fr; gap: 2px; }
+    .progress-top { flex-direction: column; gap: 8px; }
+    .pct { font-size: 27px; }
+    .workshop-banner { padding: 20px; }
+    .workshop-banner-icon { display: none; }
+    .workshop-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div id="offlineBanner" class="offline-banner hidden" data-i18n="offline.banner">
+  無法連線到啟動器核心，請使用桌面版啟動器開啟。
+</div>
+
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <img class="brand-logo" src="logo.png" alt="GTA: Twisted Mayhem">
+      <div class="brand-name">Twisted<br>Mayhem<span data-i18n="brand.sub">啟動器</span></div>
+    </div>
+
+    <div class="nav-label" data-i18n="nav.label">導航</div>
+    <nav class="nav" aria-label="主要導航" data-i18n-aria-label="nav.aria">
+      <button class="nav-item active" data-view="download" type="button">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4 19.5h16"/></svg>
+        </span>
+        <span class="nav-text"><strong data-i18n="nav.download">下載遊戲</strong><small data-i18n="nav.downloadSub">取得並安裝完整版</small></span>
+      </button>
+      <button class="nav-item" data-view="launch" type="button">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.8v14.4L19.5 12 7 4.8Z"/></svg>
+        </span>
+        <span class="nav-text"><strong data-i18n="nav.launch">啟動遊戲</strong><small data-i18n="nav.launchSub">設定執行檔並開始</small></span>
+      </button>
+      <button class="nav-item" data-view="workshop" type="button">
+        <span class="nav-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M4.2 7.5 12 12l7.8-4.5"/><path d="M12 12v9"/></svg>
+        </span>
+        <span class="nav-text"><strong data-i18n="nav.workshop">模組工坊</strong><small data-i18n="nav.workshopSub">官方模組一鍵安裝</small></span>
+      </button>
+    </nav>
+
+    <div class="sidebar-spacer"></div>
+
+    <div class="service-card">
+      <span id="serviceDot" class="service-dot"></span>
+      <div class="service-copy">
+        <strong id="serviceTitle">正在初始化</strong>
+        <span id="serviceSub">Electron 桌面版</span>
+      </div>
+    </div>
+    <div class="launcher-ver" data-i18n="launcher.ver">LAUNCHER v1.2.2 · WINDOWS</div>
+  </aside>
+
+  <main class="main">
+    <div class="main-inner">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="topbar-kicker" data-i18n="top.kicker">GTA-TM LAUNCHER</div>
+          <h1 id="pageTitle">下載遊戲</h1>
+          <p class="topbar-sub" id="pageSub">從安裝包下載到安裝，一次完成。</p>
+        </div>
+        <div class="topbar-right">
+          <label class="lang-wrap" title="Language">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.5 4 5.5 4 9s-1.4 6.5-4 9c-2.6-2.5-4-5.5-4-9s1.4-6.5 4-9Z"/></svg>
+            <select id="langSelect" class="lang-select" aria-label="Language" data-i18n-aria-label="lang.aria">
+              <option value="zh-Hant">繁體中文</option>
+              <option value="zh-Hans">简体中文</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+          <span class="chip" data-i18n="top.platform">Windows x64</span>
+          <span class="chip accent" data-i18n="top.versionChip">v1.2.0 · 4 個版本</span>
+        </div>
+      </header>
+
+      <!-- ===== View: 下載遊戲 ===== -->
+      <section id="view-download" class="view active">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow" data-i18n="hero.eyebrow">GRAND THEFT AUTO · FAN EDITION</div>
+            <h2>TWISTED <span>MAYHEM</span></h2>
+            <p class="hero-sub" data-i18n="hero.desc">完整版遊戲安裝程式。選擇安裝資料夾後開始下載，完成後會自動安裝並設定好遊戲執行檔。</p>
+            <div class="badges">
+              <span class="badge" data-i18n="hero.badge.os">Windows 10 / 11</span>
+              <span class="badge" data-i18n="hero.badge.edition">第一章～第六章完整版</span>
+              <span class="badge" data-i18n="hero.badge.builtin">內建安裝包</span>
+            </div>
+          </div>
+          <div class="hero-art">
+            <img src="logo.png" alt="GTA: Twisted Mayhem">
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-card" id="pkgCard">
+            <span class="info-label" data-i18n="pkg.label">安裝包</span>
+            <strong id="pkgName">檢查中…</strong>
+            <span class="info-sub" id="pkgMeta">正在讀取啟動器根目錄</span>
+          </div>
+          <div class="info-card">
+            <span class="info-label" data-i18n="version.label">遊戲版本</span>
+            <strong id="infoVersionName">1.2.0</strong>
+            <span class="info-sub" id="infoVersionSub" data-i18n="version.sub">第一章～第六章完整版</span>
+          </div>
+          <div class="info-card" id="pkgStateCard">
+            <span class="info-label" data-i18n="pkgState.label">安裝包狀態</span>
+            <strong id="pkgStateText">檢查中…</strong>
+            <span class="info-sub" id="pkgStateSub">啟動器根目錄</span>
+          </div>
+        </div>
+
+        <div class="panel" id="versionPanel">
+          <div class="panel-head">
+            <div>
+              <span class="section-kicker" data-i18n="versions.kicker">遊戲版本</span>
+              <h3 data-i18n="versions.title">選擇要安裝的遊戲版本</h3>
+            </div>
+            <span class="hint-chip" data-i18n="versions.badge">新舊版本可選</span>
+          </div>
+          <div class="version-grid" id="versionGrid"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="section-kicker" data-i18n="install.kicker">安裝資料夾</span>
+              <h3 data-i18n="install.title">選擇要安裝遊戲的位置</h3>
+            </div>
+            <span class="hint-chip" data-i18n="install.hint">建議預留 1 GB 空間</span>
+          </div>
+          <label class="field-label" for="installPath" data-i18n="install.label">安裝路徑（完整絕對路徑）</label>
+          <div class="path-row">
+            <input id="installPath" type="text" placeholder="例如 D:\Games\GTA-TM" spellcheck="false" autocomplete="off" data-i18n-placeholder="install.placeholder">
+          </div>
+          <div class="actions-row">
+            <button class="btn ghost" id="btnBrowseFolder" type="button">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5h6l2 2h9v9.5a1.5 1.5 0 0 1-1.5 1.5h-14A1.5 1.5 0 0 1 3.5 19V7.5Z"/></svg>
+              <span data-i18n="install.browse">瀏覽…</span>
+            </button>
+            <button class="btn primary big" id="btnStartDownload" type="button">
+              <span class="spinner"></span>
+              <span id="btnStartDownloadText">開始下載並安裝</span>
+            </button>
+          </div>
+          <div id="pkgMissing" class="alert hidden"></div>
+        </div>
+
+        <div id="downloadPanel" class="panel progress-panel hidden">
+          <div class="progress-top">
+            <div>
+              <div class="progress-title-row">
+                <span id="jobPhase" class="phase-chip">下載中</span>
+                <h3 id="jobTitle">正在下載安裝包</h3>
+              </div>
+              <p class="progress-sub" id="jobMessage">準備中…</p>
+            </div>
+            <div class="pct" id="jobPct">0%</div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="jobBar"></div></div>
+          <div class="progress-meta">
+            <span id="jobDetail"></span>
+            <span id="jobPath"></span>
+          </div>
+          <div class="progress-actions hidden" id="jobActions">
+            <button class="btn primary" id="btnGoLaunch" type="button" data-i18n="job.goLaunch">前往啟動遊戲</button>
+            <button class="btn ghost" id="btnOpenInstall" data-i18n="job.openInstall" type="button">開啟安裝資料夾</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== View: 啟動遊戲 ===== -->
+      <section id="view-launch" class="view">
+        <div class="panel launch-hero">
+          <div class="launch-copy">
+            <span class="section-kicker" data-i18n="launch.kicker">READY TO PLAY</span>
+            <h2 data-i18n="launch.heading">開始遊戲</h2>
+            <p data-i18n-html="launch.desc">在下方選擇遊戲資料夾裡的 <code>GTA-TM.exe</code>，儲存後就可以從啟動器一鍵啟動。</p>
+            <div class="launch-actions">
+              <button class="btn primary launch-btn" id="btnLaunch" type="button">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.8v14.4L19.5 12 7 4.8Z"/></svg>
+                <span id="btnLaunchText">啟動遊戲</span>
+              </button>
+              <button class="btn ghost" id="btnOpenGameFolder" data-i18n="launch.openGameFolder" type="button">開啟遊戲資料夾</button>
+              <button class="btn ghost" id="btnVerifyIntegrity" type="button">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.4 2.8 7.7 7 10 4.2-2.3 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg>
+                <span id="btnVerifyIntegrityText" data-i18n="launch.verify">驗證遊戲完整性</span>
+              </button>
+              <button class="btn danger" id="btnUninstallGame" type="button">
+                <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16"/><path d="M9 7V4.8A1.8 1.8 0 0 1 10.8 3h2.4A1.8 1.8 0 0 1 15 4.8V7"/><path d="m6.5 7 .8 11.2A1.8 1.8 0 0 0 9.1 20h5.8a1.8 1.8 0 0 0 1.8-1.8L17.5 7"/><path d="M10 11v5"/><path d="M14 11v5"/></svg>
+                <span id="btnUninstallGameText" data-i18n="launch.uninstall">一鍵卸載遊戲</span>
+              </button>
+            </div>
+          </div>
+          <img class="launch-logo" src="logo.png" alt="GTA: Twisted Mayhem">
+        </div>
+
+        <div id="integrityPanel" class="panel progress-panel hidden">
+          <div class="progress-top">
+            <div>
+              <div class="progress-title-row">
+                <span id="integrityPhase" class="phase-chip">驗證中</span>
+                <h3 id="integrityTitle">正在驗證遊戲完整性</h3>
+              </div>
+              <p class="progress-sub" id="integrityMessage">正在比對遊戲檔案與原始版本…</p>
+            </div>
+            <div class="pct" id="integrityPct">0%</div>
+          </div>
+          <div class="progress-track"><div class="progress-fill" id="integrityBar"></div></div>
+          <div class="progress-meta">
+            <span id="integrityDetail"></span>
+            <span id="integrityPath"></span>
+          </div>
+          <div class="integrity-report" id="integrityReport"></div>
+          <div class="progress-actions hidden" id="integrityActions">
+            <button class="btn ghost" id="btnIntegrityClose" type="button" data-i18n="integrity.close">關閉</button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="section-kicker" data-i18n="game.kicker">遊戲設定</span>
+              <h3 data-i18n="game.title">遊戲執行檔</h3>
+            </div>
+            <span id="gameStatusChip" class="status-chip off">尚未設定</span>
+          </div>
+          <label class="field-label" for="gameExeInput" data-i18n="game.label">執行檔路徑</label>
+          <div class="path-row">
+            <input id="gameExeInput" type="text" placeholder="例如 D:\Games\GTA-TM\GTA-TM.exe" spellcheck="false" autocomplete="off" data-i18n-placeholder="game.placeholder">
+          </div>
+          <div class="actions-row">
+            <button class="btn ghost" id="btnBrowseGame" type="button">
+              <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7Z"/><path d="M9 13h6"/></svg>
+              <span data-i18n="game.browse">選擇 GTA-TM.exe</span>
+            </button>
+            <button class="btn subtle" id="btnSaveGame" type="button"><span data-i18n="game.save">儲存設定</span></button>
+          </div>
+          <div class="game-meta" id="gameMeta">尚未選擇遊戲執行檔。</div>
+        </div>
+
+        <div class="panel mods-panel">
+          <div class="panel-head">
+            <div>
+              <span class="section-kicker" data-i18n="mods.kicker">模組安裝</span>
+              <h3 data-i18n="mods.title">模組安裝教程</h3>
+            </div>
+            <span class="hint-chip" data-i18n="mods.badge">支援 .js / 資料夾 / .pak</span>
+          </div>
+          <p class="mods-lead" data-i18n-html="mods.lead">把模組放進 <code>GTA-TM.exe</code> 同層的 <code>mods</code> 資料夾，不需要改源碼或重新打包。</p>
+          <div class="mods-path-row">
+            <span data-i18n="mods.pathLabel">模組資料夾</span>
+            <code id="modsPathText">遊戲資料夾\mods</code>
+          </div>
+          <ol class="mods-steps">
+            <li>
+              <strong data-i18n="mods.step1.title">單一 .js 檔</strong>
+              <p data-i18n-html="mods.step1.desc">直接把 <code>.js</code> 放進 <code>mods</code> 根目錄，例如 <code>mods\hello_mod.js</code>，不需要 <code>mod.json</code>。</p>
+            </li>
+            <li>
+              <strong data-i18n="mods.step2.title">模組資料夾</strong>
+              <p data-i18n-html="mods.step2.desc">把整個模組資料夾放進 <code>mods\模組名稱\</code>，裡面可放 <code>mod.json</code>、<code>main.js</code>、<code>style.css</code> 與素材；省略 <code>mod.json</code> 時會自動載入根目錄的 <code>.js</code>。</p>
+            </li>
+            <li>
+              <strong data-i18n="mods.step3.title">.pak / .zip 壓縮包</strong>
+              <p data-i18n-html="mods.step3.desc">把模組內容壓成 ZIP（<code>mod.json</code> 放在壓縮包根目錄），直接放進 <code>mods</code>；<code>.pak</code> 與 <code>.zip</code> 都支援，啟動時會自動解壓到 <code>mods\.cache</code>。</p>
+            </li>
+            <li>
+              <strong data-i18n="mods.step4.title">啟動遊戲與開關</strong>
+              <p data-i18n-html="mods.step4.desc">回到這裡按「啟動遊戲」。在遊戲主選單的「設定 → 模組」可看到所有模組，總開關或個別開關改完後要重新啟動遊戲才會生效。</p>
+            </li>
+          </ol>
+          <p class="mods-note" data-i18n="mods.note">模組會在遊戲頁面執行 JavaScript，請只安裝你信任的模組。</p>
+        </div>
+
+        <div class="panel small-panel">
+          <div class="panel-head">
+            <div>
+              <span class="section-kicker" data-i18n="info.kicker">啟動器資訊</span>
+              <h3 data-i18n="info.title">啟動器與安裝包</h3>
+            </div>
+          </div>
+          <div class="kv-list">
+            <div><span data-i18n="info.launcherDir">啟動器根目錄</span><code id="launcherDirText">—</code></div>
+            <div><span data-i18n="info.pkgPath">安裝包路徑</span><code id="pkgPathText">—</code></div>
+            <div><span data-i18n="info.runtime">執行環境</span><span id="serviceText">—</span></div>
+          </div>
+          <div class="actions-row">
+            <button class="btn ghost small" id="btnOpenLauncherFolder" data-i18n="info.openLauncher" type="button">開啟啟動器資料夾</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== View: 模組工坊 ===== -->
+      <section id="view-workshop" class="view">
+        <div class="workshop-banner">
+          <div>
+            <span class="section-kicker" data-i18n="workshop.kicker">OFFICIAL MOD WORKSHOP</span>
+            <h2 id="workshopTitle" data-i18n="workshop.title">官方模組工坊</h2>
+            <p data-i18n="workshop.desc">瀏覽官方已審核的模組，查看版本與更新日誌，一鍵安裝到遊戲的 mods 資料夾；原本手動安裝模組的方式照樣可以使用。</p>
+            <div class="badges" style="margin-top: 12px;">
+              <span class="badge" data-i18n="workshop.badge.official">官方審核</span>
+              <span class="badge" data-i18n="workshop.badge.oneClick">一鍵安裝／卸載</span>
+              <span class="badge" data-i18n="workshop.badge.manual">保留手動安裝</span>
+            </div>
+          </div>
+          <div class="workshop-banner-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="M4.2 7.5 12 12l7.8-4.5"/><path d="M12 12v9"/><path d="m8.2 5.4 7.8 4.5"/></svg>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <span class="section-kicker" data-i18n="workshop.listKicker">OFFICIAL CATALOG</span>
+              <h3 data-i18n="workshop.listTitle">官方模組列表</h3>
+            </div>
+            <span id="workshopStatusChip" class="status-chip off">—</span>
+          </div>
+          <div id="workshopWarning" class="workshop-warning hidden"></div>
+          <div class="mods-path-row">
+            <span data-i18n="workshop.modsPath">模組安裝位置</span>
+            <code id="workshopModsPath">—</code>
+          </div>
+          <div class="workshop-toolbar">
+            <label class="workshop-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+              <input id="workshopSearch" type="search" placeholder="搜尋模組名稱、作者或說明…" data-i18n-placeholder="workshop.searchPlaceholder" autocomplete="off">
+            </label>
+            <button class="btn ghost small" id="btnWorkshopRefresh" type="button" data-i18n="workshop.refresh">重新整理</button>
+            <button class="btn ghost small" id="btnWorkshopUpdates" type="button" data-i18n="workshop.checkUpdates">檢查更新</button>
+            <button class="btn ghost small" id="btnWorkshopOpenMods" type="button" data-i18n="workshop.openMods">開啟模組資料夾</button>
+          </div>
+          <div id="workshopFilters" class="workshop-filters"></div>
+          <div id="workshopGrid" class="workshop-grid"></div>
+          <div id="workshopEmpty" class="workshop-empty hidden"></div>
+          <div class="workshop-footnote" data-i18n-html="workshop.footnote"><strong>提醒：</strong>安裝完成後，到遊戲主選單的「設定 → 模組」可以開關模組，重新啟動遊戲後生效。模組會在遊戲頁面執行 JavaScript，請只安裝官方工坊或你信任的模組。</div>
+        </div>
+      </section>
+
+      <div class="footnote" data-i18n="footnote">GTA: TWISTED MAYHEM LAUNCHER · DESKTOP EDITION</div>
+    </div>
+  </main>
+</div>
+
+<div id="integrityModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="integrityModalTitle">
+  <div class="modal-card">
+    <span class="section-kicker" data-i18n="integrity.kicker">VERIFY GAME FILES</span>
+    <h3 id="integrityModalTitle" data-i18n="integrity.confirmTitle">要驗證遊戲完整性嗎？</h3>
+    <p class="modal-desc" data-i18n="integrity.confirmDesc">會檢查遊戲本體檔案，以及 mods 資料夾裡是不是啟動器內嵌的官方工坊模組。</p>
+    <div class="modal-path">
+      <span data-i18n="integrity.pathLabel">遊戲資料夾</span>
+      <code id="integrityTargetPath">—</code>
+    </div>
+    <div class="alert" data-i18n="integrity.warning">缺失或被改動的官方檔案會用內建安裝包重新安裝修復；只保留啟動器內嵌的官方工坊模組，其他模組或遭改動的模組會被移除／還原。SAV 存檔不受影響。</div>
+    <div class="modal-actions">
+      <button class="btn ghost" id="btnIntegrityCancel" type="button" data-i18n="integrity.cancel">取消</button>
+      <button class="btn primary" id="btnIntegrityConfirm" type="button"><span id="btnIntegrityConfirmText" data-i18n="integrity.confirm">開始驗證</span></button>
+    </div>
+  </div>
+</div>
+
+<div id="uninstallModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="uninstallModalTitle">
+  <div class="modal-card">
+    <span class="section-kicker" data-i18n="uninstall.kicker">REMOVE GAME</span>
+    <h3 id="uninstallModalTitle" data-i18n="uninstall.title">確定要卸載遊戲嗎？</h3>
+    <p class="modal-desc" data-i18n="uninstall.desc">將移除目前設定的《GTA: Twisted Mayhem》安裝，並清除啟動器裡的遊戲設定。</p>
+    <div class="modal-path">
+      <span data-i18n="uninstall.pathLabel">安裝資料夾</span>
+      <code id="uninstallTargetPath">—</code>
+    </div>
+    <div class="alert" data-i18n="uninstall.warning">遊戲本體、已安裝模組與 SAV 存檔都會被刪除，無法復原。之後可以重新下載安裝。</div>
+    <div class="modal-actions">
+      <button class="btn ghost" id="btnUninstallCancel" type="button" data-i18n="uninstall.cancel">取消</button>
+      <button class="btn danger" id="btnUninstallConfirm" type="button"><span data-i18n="uninstall.confirm">確認卸載</span></button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  const $ = (id) => document.getElementById(id);
+  const LANG_KEY = 'gtatm_launcher_lang';
+  const LANG_CODES = ['zh-Hant', 'zh-Hans', 'en'];
+  const ACTIVE_STATES = ['preparing', 'downloading', 'installing'];
+const INTEGRITY_ACTIVE_STATES = ['running', 'verifying', 'repairing', 'mods'];
+
+  const I18N = {
+    'zh-Hant': {
+      'app.title': 'GTA: Twisted Mayhem 啟動器',
+      'brand.sub': '啟動器',
+      'lang.aria': '語言',
+      'nav.aria': '主要導航',
+      'nav.label': '導航',
+      'nav.download': '下載遊戲',
+      'nav.downloadSub': '取得並安裝完整版',
+      'nav.launch': '啟動遊戲',
+      'nav.launchSub': '設定執行檔並開始',
+      'nav.workshop': '模組工坊',
+      'nav.workshopSub': '官方模組一鍵安裝',
+      'service.connecting': '正在初始化',
+      'service.connectingSub': 'Electron 桌面版',
+      'service.ready': '啟動器已就緒',
+      'service.notReady': '啟動器未就緒',
+      'service.readySub': 'Electron 桌面版',
+      'service.notReadySub': '請使用桌面版開啟',
+      'launcher.ver': 'LAUNCHER v1.2.2 · WINDOWS',
+      'top.kicker': 'GTA-TM LAUNCHER',
+      'top.platform': 'Windows x64',
+      'top.versionChip': 'v1.2.0 · 4 個版本',
+      'view.download.title': '下載遊戲',
+      'view.download.sub': '從安裝包下載到安裝，一次完成。',
+      'view.launch.title': '啟動遊戲',
+      'view.launch.sub': '選擇遊戲執行檔，隨時開始遊玩。',
+      'view.workshop.title': '模組工坊',
+      'view.workshop.sub': '瀏覽官方模組，一鍵安裝到遊戲。',
+      'offline.banner': '無法連線到啟動器核心，請使用桌面版啟動器開啟。',
+      'hero.eyebrow': 'GRAND THEFT AUTO · FAN EDITION',
+      'hero.desc': '選擇要安裝的遊戲版本與安裝資料夾後開始下載，完成後會自動安裝並設定好遊戲執行檔。',
+      'hero.badge.os': 'Windows 10 / 11',
+      'hero.badge.edition': '最新版＋3 個舊版',
+      'hero.badge.builtin': '內建安裝包',
+      'pkg.label': '安裝包',
+      'pkg.checking': '檢查中…',
+      'pkg.reading': '正在讀取啟動器根目錄',
+      'pkg.unavailable': '無法讀取',
+      'pkg.unavailableMeta': '啟動器未連線',
+      'pkg.notFoundName': '找不到安裝包',
+      'pkg.notFoundMeta': '請確認 GTA-TM-Setup.exe 的位置',
+      'pkg.missingAlert': '目前選擇的版本找不到安裝包。請確認對應的 GTA-TM-Setup.exe、GTA-TM-Setup-v1.1.5.exe、GTA-TM-Setup-v1.1.0.exe 或 GTA-TM-Setup-v1.0.0.exe 在啟動器根目錄。',
+      'version.label': '遊戲版本',
+      'version.sub': '第一章～第六章完整版',
+      'versions.kicker': '版本選擇',
+      'versions.title': '選擇要安裝的遊戲版本',
+      'versions.badge': '4 個版本可選',
+      'versions.latest.tag': '最新版',
+      'versions.latest.name': '最新版 · 電影級畫質＋動態天氣',
+      'versions.latest.desc': 'v1.2.0 畫面與修復：電影級畫質、動態天氣、雨景濕路、海面與霧氣優化，並修復第六章讀檔遺物遺失；另有原生布娃娃、戰術 AI、存檔、模組載入器與官方模組工坊。',
+      'versions.latest.sub': '電影級畫質＋動態天氣',
+      'versions.v115.tag': '舊版 v1.1.5',
+      'versions.v115.name': 'v1.1.5 · 原生布娃娃＋戰術 AI',
+      'versions.v115.desc': '上一代完整版：有原生布娃娃引擎、更聰明的戰術 AI、存檔、模組載入器與模組工坊；沒有 v1.2.0 的電影級畫質與動態天氣。',
+      'versions.v115.sub': '原生布娃娃＋戰術 AI',
+      'versions.v110.tag': '舊版 v1.1.0',
+      'versions.v110.name': 'v1.1.0 · 第一章～第六章（無布娃娃）',
+      'versions.v110.desc': '第一章～第六章完整版：有存檔、模組載入器與模組工坊，但沒有原生布娃娃引擎、戰術 AI 與 v1.2.0 畫質更新。',
+      'versions.v110.sub': '第一章～第六章 · 無布娃娃引擎',
+      'versions.v100.tag': '舊版 v1.0.0',
+      'versions.v100.name': 'v1.0.0 · 第一次大型正式版',
+      'versions.v100.desc': '第一次大型正式版：有章節選擇可以直接跳關；沒有模組載入器、存檔系統與官方模組工坊。',
+      'versions.v100.sub': '第一次大型正式版 · 可跳關',
+      'versions.selected': '已選擇',
+      'versions.select': '選擇此版本',
+      'versions.missing': '安裝包缺失',
+      'versions.ready': '安裝包已就緒',
+      'job.versionPrefix': '版本：',
+      'pkgState.label': '安裝包狀態',
+      'pkgState.ready': '已就緒',
+      'pkgState.readySub': '位於啟動器根目錄',
+      'pkgState.missing': '缺失',
+      'pkgState.missingSub': '啟動器根目錄',
+      'install.kicker': '安裝資料夾',
+      'install.title': '選擇要安裝遊戲的位置',
+      'install.hint': '建議預留 1 GB 空間',
+      'install.label': '安裝路徑（完整絕對路徑）',
+      'install.placeholder': '例如 D:\\Games\\GTA-TM',
+      'install.browse': '瀏覽…',
+      'install.browseBusy': '選擇中…',
+      'install.start': '開始下載並安裝',
+      'install.starting': '開始中…',
+      'install.downloading': '下載中…',
+      'install.installing': '安裝中…',
+      'install.restart': '重新下載並安裝',
+      'phase.prepare': '準備中',
+      'phase.download': '下載中',
+      'phase.install': '安裝中',
+      'phase.done': '已完成',
+      'phase.error': '失敗',
+      'phase.busy': '處理中',
+      'job.title.prepare': '正在準備下載',
+      'job.title.download': '正在下載安裝包',
+      'job.title.install': '正在安裝遊戲',
+      'job.title.done': '下載並安裝完成',
+      'job.title.error': '下載或安裝失敗',
+      'job.msg.prepare': '準備中…',
+      'job.msg.download': '正在從啟動器根目錄複製安裝包…',
+      'job.msg.install': '安裝包已就緒，正在執行安裝程式…',
+      'job.msg.done': '遊戲已安裝完成，已自動設定遊戲執行檔。',
+      'job.msg.doneNoExe': '安裝完成，但沒有自動找到 GTA-TM.exe，請到「啟動遊戲」手動選擇。',
+      'job.msg.error': '下載或安裝失敗。',
+      'job.detail.install': '安裝包下載完成，正在寫入遊戲檔案，請稍候…',
+      'job.detail.exePrefix': '遊戲執行檔：',
+      'job.pathPrefix': '安裝路徑：',
+      'job.detail.retry': '請稍後再試。',
+      'job.goLaunch': '前往啟動遊戲',
+      'job.openInstall': '開啟安裝資料夾',
+      'mods.kicker': '模組安裝',
+      'mods.title': '模組安裝教程',
+      'mods.badge': '支援 .js / 資料夾 / .pak',
+      'mods.lead': '把模組放進 <code>GTA-TM.exe</code> 同層的 <code>mods</code> 資料夾，不需要改源碼或重新打包。',
+      'mods.pathLabel': '模組資料夾',
+      'mods.pathFallback': '遊戲資料夾\\mods',
+      'mods.step1.title': '單一 .js 檔',
+      'mods.step1.desc': '直接把 <code>.js</code> 放進 <code>mods</code> 根目錄，例如 <code>mods\\hello_mod.js</code>，不需要 <code>mod.json</code>。',
+      'mods.step2.title': '模組資料夾',
+      'mods.step2.desc': '把整個模組資料夾放進 <code>mods\\模組名稱\\</code>，裡面可放 <code>mod.json</code>、<code>main.js</code>、<code>style.css</code> 與素材；省略 <code>mod.json</code> 時會自動載入根目錄的 <code>.js</code>。',
+      'mods.step3.title': '.pak / .zip 壓縮包',
+      'mods.step3.desc': '把模組內容壓成 ZIP（<code>mod.json</code> 放在壓縮包根目錄），直接放進 <code>mods</code>；<code>.pak</code> 與 <code>.zip</code> 都支援，啟動時會自動解壓到 <code>mods\\.cache</code>。',
+      'mods.step4.title': '啟動遊戲與開關',
+      'mods.step4.desc': '回到這裡按「啟動遊戲」。在遊戲主選單的「設定 → 模組」可看到所有模組，總開關或個別開關改完後要重新啟動遊戲才會生效。',
+      'mods.note': '模組會在遊戲頁面執行 JavaScript，請只安裝你信任的模組。',
+      'workshop.kicker': 'OFFICIAL MOD WORKSHOP',
+      'workshop.title': '官方模組工坊',
+      'workshop.desc': '瀏覽官方已審核的模組，查看版本與更新日誌，一鍵安裝到遊戲的 mods 資料夾；原本手動安裝模組的方式照樣可以使用。',
+      'workshop.listKicker': 'OFFICIAL CATALOG',
+      'workshop.listTitle': '官方模組列表',
+      'workshop.badge.official': '官方審核',
+      'workshop.badge.oneClick': '一鍵安裝／卸載',
+      'workshop.badge.manual': '保留手動安裝',
+      'workshop.searchPlaceholder': '搜尋模組名稱、作者或說明…',
+      'workshop.refresh': '重新整理',
+      'workshop.checkUpdates': '檢查更新',
+      'workshop.openMods': '開啟模組資料夾',
+      'workshop.filter.all': '全部',
+      'workshop.category.graphics': '畫質強化',
+      'workshop.category.missions': '任務模組',
+      'workshop.category.fun': '趣味玩法',
+      'workshop.category.example': '範例',
+      'workshop.category.other': '其他',
+      'workshop.status.ready': '已就緒',
+      'workshop.status.notConfigured': '請先設定遊戲執行檔',
+      'workshop.status.count': '{count} 個模組',
+      'workshop.warning.noGame': '尚未設定 GTA-TM.exe。請先到「啟動遊戲」選擇遊戲執行檔，才能使用一鍵安裝。',
+      'workshop.modsPath': '模組安裝位置',
+      'workshop.pathFallback': '尚未設定遊戲資料夾',
+      'workshop.loading': '正在讀取官方模組列表…',
+      'workshop.loadFailed': '無法讀取官方模組列表：',
+      'workshop.empty': '目前沒有符合條件的模組，換個關鍵字或分類試試。',
+      'workshop.install': '安裝',
+      'workshop.update': '更新',
+      'workshop.uninstall': '卸載',
+      'workshop.installing': '安裝中…',
+      'workshop.uninstalling': '卸載中…',
+      'workshop.installed': '已安裝',
+      'workshop.notInstalled': '未安裝',
+      'workshop.updateAvailable': '可更新',
+      'workshop.manualInstalled': '已安裝（手動）',
+      'workshop.packageMissing': '官方包缺失',
+      'workshop.compat': '相容遊戲 {version}',
+      'workshop.version': 'v{version}',
+      'workshop.details': '說明與更新日誌',
+      'workshop.description': '模組說明',
+      'workshop.changelog': '更新日誌',
+      'workshop.gameVersion': '相容版本：{version}',
+      'workshop.installedPath': '安裝位置：{path}',
+      'workshop.footnote': '<strong>提醒：</strong>安裝完成後，到遊戲主選單的「設定 → 模組」可以開關模組，重新啟動遊戲後生效。模組會在遊戲頁面執行 JavaScript，請只安裝官方工坊或你信任的模組。',
+      'workshop.toast.installed': '已安裝「{name}」，重新啟動遊戲後生效。',
+      'workshop.toast.uninstalled': '已卸載「{name}」。',
+      'workshop.toast.updated': '官方模組列表已重新整理。',
+      'workshop.toast.noUpdates': '所有已安裝模組都是最新版本。',
+      'workshop.toast.updatesFound': '發現 {count} 個可更新模組。',
+      'workshop.toast.loadFailed': '無法讀取官方模組列表：',
+      'workshop.toast.actionFailed': '模組操作失敗：',
+      'launch.kicker': 'READY TO PLAY',
+      'launch.heading': '開始遊戲',
+      'launch.desc': '在下方選擇遊戲資料夾裡的 <code>GTA-TM.exe</code>，儲存後就可以從啟動器一鍵啟動。',
+      'launch.start': '啟動遊戲',
+      'launch.launching': '正在啟動…',
+      'launch.openGameFolder': '開啟遊戲資料夾',
+      'launch.uninstall': '一鍵卸載遊戲',
+      'launch.verify': '驗證遊戲完整性',
+      'integrity.kicker': 'VERIFY GAME FILES',
+      'integrity.confirmTitle': '要驗證遊戲完整性嗎？',
+      'integrity.confirmDesc': '會檢查遊戲本體檔案，以及 mods 資料夾裡是不是啟動器內嵌的官方工坊模組。',
+      'integrity.pathLabel': '遊戲資料夾',
+      'integrity.warning': '缺失或被改動的官方檔案會用內建安裝包重新安裝修復；只保留啟動器內嵌的官方工坊模組，其他模組或遭改動的模組會被移除／還原。SAV 存檔不受影響。',
+      'integrity.cancel': '取消',
+      'integrity.confirm': '開始驗證',
+      'integrity.starting': '開始中…',
+      'integrity.close': '關閉',
+      'integrity.title.verifying': '正在驗證遊戲完整性',
+      'integrity.title.repairing': '正在修復遊戲檔案',
+      'integrity.title.mods': '正在檢查模組',
+      'integrity.title.done': '遊戲完整性驗證完成',
+      'integrity.title.error': '遊戲完整性驗證失敗',
+      'integrity.phase.verifying': '驗證中',
+      'integrity.phase.repairing': '修復中',
+      'integrity.phase.mods': '檢查模組',
+      'integrity.phase.done': '完成',
+      'integrity.phase.error': '失敗',
+      'integrity.msg.verifying': '正在比對遊戲檔案與原始版本…',
+      'integrity.msg.repairing': '偵測到檔案與原版不同，正在用內建安裝包修復…',
+      'integrity.msg.mods': '正在檢查 mods 資料夾是否為啟動器內嵌模組…',
+      'integrity.msg.done': '遊戲檔案與模組檢查完成。',
+      'integrity.msg.ok': '遊戲檔案完整，沒有發現損壞或被修改的內容。',
+      'integrity.msg.repaired': '已用內建安裝包重新安裝遊戲，處理了 {base} 個檔案問題。',
+      'integrity.msg.modsFixed': '已還原 {restored} 個官方模組，移除 {removed} 個非官方或損壞的模組檔案。',
+      'integrity.msg.error': '驗證或修復過程中發生錯誤。',
+      'integrity.btn.busy': '驗證中…',
+      'integrity.detail.progress': '已檢查 {checked}/{total} 個檔案',
+      'integrity.detail.summary': '版本 v{version} · 遊戲檔案 {checked} 個 · 官方模組 {official} 個 · SAV 存檔 {saves} 個（未更動）',
+      'integrity.detail.repaired': '原始檢查：{damaged} 個異常檔案、{extra} 個多餘檔案；已重新安裝遊戲本體。',
+      'integrity.detail.mods': '官方模組：{official} 個 · 已還原：{restored} 個 · 已移除：{removed} 個',
+      'integrity.list.baseDamaged': '異常遊戲檔案：',
+      'integrity.list.baseExtra': '多餘遊戲檔案：',
+      'integrity.list.modsRestored': '已還原官方模組：',
+      'integrity.list.modsRemoved': '已移除模組檔案：',
+      'integrity.toast.done': '遊戲完整性驗證完成。',
+      'integrity.toast.ok': '遊戲檔案完整，沒有發現異常。',
+      'integrity.toast.repaired': '已修復遊戲檔案異常，遊戲已還原為原版。',
+      'integrity.toast.failed': '遊戲完整性驗證失敗：',
+      'uninstall.kicker': 'REMOVE GAME',
+      'uninstall.title': '確定要卸載遊戲嗎？',
+      'uninstall.desc': '將移除目前設定的《GTA: Twisted Mayhem》安裝，並清除啟動器裡的遊戲設定。',
+      'uninstall.pathLabel': '安裝資料夾',
+      'uninstall.warning': '遊戲本體、已安裝模組與 SAV 存檔都會被刪除，無法復原。之後可以重新下載安裝。',
+      'uninstall.cancel': '取消',
+      'uninstall.confirm': '確認卸載',
+      'uninstall.uninstalling': '正在卸載…',
+      'game.kicker': '遊戲設定',
+      'game.title': '遊戲執行檔',
+      'game.status.unset': '尚未設定',
+      'game.status.set': '已設定',
+      'game.status.missing': '找不到檔案',
+      'game.status.unsaved': '尚未儲存',
+      'game.status.unverified': '尚未驗證',
+      'game.status.disconnected': '啟動器未就緒',
+      'game.label': '執行檔路徑',
+      'game.placeholder': '例如 D:\\Games\\GTA-TM\\GTA-TM.exe',
+      'game.browse': '選擇 GTA-TM.exe',
+      'game.browseBusy': '選擇中…',
+      'game.save': '儲存設定',
+      'game.meta.ready': '已設定遊戲執行檔：',
+      'game.meta.missingPrefix': '之前設定的執行檔已不存在：',
+      'game.meta.missingSuffix': '，請重新選擇。',
+      'game.meta.dirty': '按下「儲存設定」或直接「啟動遊戲」即可驗證並儲存此路徑。',
+      'game.meta.empty': '尚未選擇遊戲執行檔。請選擇遊戲資料夾裡的 GTA-TM.exe。',
+      'game.meta.unavailable': '請先啟動桌面版啟動器。',
+      'info.kicker': '啟動器資訊',
+      'info.title': '啟動器與安裝包',
+      'info.launcherDir': '啟動器根目錄',
+      'info.pkgPath': '安裝包路徑',
+      'info.runtime': '執行環境',
+      'info.runtimeValue': 'Electron 桌面版（{platform}）',
+      'info.pkgNone': '未找到',
+      'info.openLauncher': '開啟啟動器資料夾',
+      'footnote': 'GTA: TWISTED MAYHEM LAUNCHER · DESKTOP EDITION',
+      'err.EMPTY_INSTALL_PATH': '請先選擇或輸入安裝資料夾。',
+      'err.INVALID_PATH': '安裝路徑格式不正確，請輸入完整的絕對路徑。',
+      'err.PACKAGE_MISSING': '目前選擇的版本找不到對應安裝包。',
+      'err.VERSION_NOT_FOUND': '找不到指定的遊戲版本。',
+      'err.INSTALL_DIR_UNWRITABLE': '無法寫入這個安裝資料夾：',
+      'err.DOWNLOAD_ACTIVE': '已有下載或安裝正在進行中。',
+      'err.EMPTY_EXE': '請先選擇遊戲執行檔 GTA-TM.exe。',
+      'err.INVALID_EXE': '請選擇 .exe 執行檔。',
+      'err.EXE_NOT_FOUND': '找不到這個執行檔：',
+      'err.NO_GAME_EXE': '尚未設定遊戲執行檔。',
+      'err.GAME_NOT_FOUND': '找不到遊戲執行檔：',
+      'err.LAUNCH_FAILED': '無法啟動遊戲：',
+      'err.OPEN_FOLDER_NO_TARGET': '尚未設定可開啟的資料夾。',
+      'err.OPEN_FOLDER_NOT_FOUND': '找不到資料夾：',
+      'err.INSTALL_FAILED': '安裝程式執行失敗：',
+      'err.GAME_RUNNING': '請先關閉正在執行的 GTA-TM.exe，再試一次。',
+      'err.NO_UNINSTALL_TARGET': '找不到可卸載的遊戲安裝，請先設定遊戲執行檔。',
+      'err.UNSAFE_GAME_DIR': '這個資料夾不是安全的遊戲安裝位置，已取消卸載。',
+      'err.NOT_GAME_DIR': '這個資料夾看起來不是 GTA-TM 遊戲安裝，已取消卸載。',
+      'err.UNINSTALL_ACTIVE': '已有卸載程序正在進行中。',
+      'err.UNINSTALL_FAILED': '卸載遊戲失敗：',
+      'err.UNINSTALL_INCOMPLETE': '部分遊戲檔案無法刪除，請關閉遊戲或相關程式後再試：',
+      'err.INTEGRITY_ACTIVE': '已有完整性驗證正在進行中。',
+      'err.INTEGRITY_MANIFEST_MISSING': '啟動器缺少完整性清單，請重新安裝啟動器。',
+      'err.INTEGRITY_PACKAGE_MISSING': '找不到對應版本的內建安裝包，無法修復。',
+      'err.INTEGRITY_PACKAGE_MISMATCH': '內建安裝包與完整性清單不符，已停止修復。',
+      'err.INTEGRITY_INSTALL_FAILED': '重新安裝遊戲失敗：',
+      'err.INTEGRITY_REPAIR_FAILED': '修復後仍有檔案不一致：',
+      'err.INTEGRITY_FAILED': '完整性驗證失敗：',
+      'err.DIALOG_FAILED': '無法開啟檔案選擇視窗：',
+      'err.UNEXPECTED': '啟動器發生未預期的錯誤：',
+      'err.IPC_ERROR': '無法與啟動器核心通訊：',
+      'err.NO_BRIDGE': '請使用桌面版啟動器開啟。',
+      'err.STATUS_FAILED': '無法讀取啟動器狀態。',
+      'err.MOD_NOT_FOUND': '找不到這個模組。',
+      'err.MOD_PACKAGE_MISSING': '官方模組包缺失，請重新安裝啟動器。',
+      'err.MOD_INSTALL_FAILED': '模組安裝失敗：',
+      'err.MOD_NOT_INSTALLED': '這個模組尚未安裝。',
+      'toast.downloadDone': '下載並安裝完成，已自動設定遊戲執行檔。',
+      'toast.downloadDoneNoExe': '下載並安裝完成，請手動選擇遊戲執行檔。',
+      'toast.downloadFailed': '下載或安裝失敗：',
+      'toast.browseFailed': '無法選擇資料夾：',
+      'toast.exePickFailed': '無法選擇執行檔：',
+      'toast.exeSelected': '已選擇並儲存遊戲執行檔。',
+      'toast.exeSaved': '已儲存遊戲執行檔。',
+      'toast.exeSaveFailed': '無法儲存遊戲執行檔：',
+      'toast.launched': '遊戲已啟動！',
+      'toast.launchFailed': '無法啟動遊戲：',
+      'toast.openFolderFailed': '無法開啟資料夾：',
+      'toast.startDownloadFailed': '無法開始下載：',
+      'toast.uninstalled': '遊戲已卸載，啟動器設定已清除。',
+      'toast.uninstallFailed': '卸載遊戲失敗：',
+      'toast.statusFailed': '無法讀取啟動器狀態：'
+    },
+    'zh-Hans': {
+      'app.title': 'GTA: Twisted Mayhem 启动器',
+      'brand.sub': '启动器',
+      'lang.aria': '语言',
+      'nav.aria': '主导航',
+      'nav.label': '导航',
+      'nav.download': '下载游戏',
+      'nav.downloadSub': '获取并安装完整版',
+      'nav.launch': '启动游戏',
+      'nav.launchSub': '设置执行文件并开始',
+      'nav.workshop': '模组工坊',
+      'nav.workshopSub': '官方模组一键安装',
+      'service.connecting': '正在初始化',
+      'service.connectingSub': 'Electron 桌面版',
+      'service.ready': '启动器已就绪',
+      'service.notReady': '启动器未就绪',
+      'service.readySub': 'Electron 桌面版',
+      'service.notReadySub': '请使用桌面版打开',
+      'launcher.ver': 'LAUNCHER v1.2.2 · WINDOWS',
+      'top.kicker': 'GTA-TM LAUNCHER',
+      'top.platform': 'Windows x64',
+      'top.versionChip': 'v1.2.0 · 4 个版本',
+      'view.download.title': '下载游戏',
+      'view.download.sub': '从安装包下载到安装，一次完成。',
+      'view.launch.title': '启动游戏',
+      'view.launch.sub': '选择游戏执行文件，随时开始游玩。',
+      'view.workshop.title': '模组工坊',
+      'view.workshop.sub': '浏览官方模组，一键安装到游戏。',
+      'offline.banner': '无法连接到启动器核心，请使用桌面版启动器打开。',
+      'hero.eyebrow': 'GRAND THEFT AUTO · FAN EDITION',
+      'hero.desc': '选择要安装的游戏版本与安装文件夹后开始下载，完成后会自动安装并设置好游戏执行文件。',
+      'hero.badge.os': 'Windows 10 / 11',
+      'hero.badge.edition': '最新版＋3 个旧版',
+      'hero.badge.builtin': '内置安装包',
+      'pkg.label': '安装包',
+      'pkg.checking': '检查中…',
+      'pkg.reading': '正在读取启动器根目录',
+      'pkg.unavailable': '无法读取',
+      'pkg.unavailableMeta': '启动器未连接',
+      'pkg.notFoundName': '找不到安装包',
+      'pkg.notFoundMeta': '请确认 GTA-TM-Setup.exe 的位置',
+      'pkg.missingAlert': '当前选择的版本找不到安装包。请确认对应的 GTA-TM-Setup.exe、GTA-TM-Setup-v1.1.5.exe、GTA-TM-Setup-v1.1.0.exe 或 GTA-TM-Setup-v1.0.0.exe 在启动器根目录。',
+      'version.label': '游戏版本',
+      'version.sub': '第一章～第六章完整版',
+      'versions.kicker': '版本选择',
+      'versions.title': '选择要安装的游戏版本',
+      'versions.badge': '4 个版本可选',
+      'versions.latest.tag': '最新版',
+      'versions.latest.name': '最新版 · 电影级画质＋动态天气',
+      'versions.latest.desc': 'v1.2.0 画面与修复：电影级画质、动态天气、雨景湿路、海面与雾气优化，并修复第六章读档遗物丢失；另有原生布娃娃、战术 AI、存档、模组加载器与官方模组工坊。',
+      'versions.latest.sub': '电影级画质＋动态天气',
+      'versions.v115.tag': '旧版 v1.1.5',
+      'versions.v115.name': 'v1.1.5 · 原生布娃娃＋战术 AI',
+      'versions.v115.desc': '上一代完整版：有原生布娃娃引擎、更聪明的战术 AI、存档、模组加载器与模组工坊；没有 v1.2.0 的电影级画质与动态天气。',
+      'versions.v115.sub': '原生布娃娃＋战术 AI',
+      'versions.v110.tag': '旧版 v1.1.0',
+      'versions.v110.name': 'v1.1.0 · 第一章～第六章（无布娃娃）',
+      'versions.v110.desc': '第一章～第六章完整版：有存档、模组加载器与模组工坊，但没有原生布娃娃引擎、战术 AI 与 v1.2.0 画质更新。',
+      'versions.v110.sub': '第一章～第六章 · 无布娃娃引擎',
+      'versions.v100.tag': '旧版 v1.0.0',
+      'versions.v100.name': 'v1.0.0 · 第一次大型正式版',
+      'versions.v100.desc': '第一次大型正式版：有章节选择可以直接跳关；没有模组加载器、存档系统与官方模组工坊。',
+      'versions.v100.sub': '第一次大型正式版 · 可跳关',
+      'versions.selected': '已选择',
+      'versions.select': '选择此版本',
+      'versions.missing': '安装包缺失',
+      'versions.ready': '安装包已就绪',
+      'job.versionPrefix': '版本：',
+      'pkgState.label': '安装包状态',
+      'pkgState.ready': '已就绪',
+      'pkgState.readySub': '位于启动器根目录',
+      'pkgState.missing': '缺失',
+      'pkgState.missingSub': '启动器根目录',
+      'install.kicker': '安装文件夹',
+      'install.title': '选择要安装游戏的位置',
+      'install.hint': '建议预留 1 GB 空间',
+      'install.label': '安装路径（完整绝对路径）',
+      'install.placeholder': '例如 D:\\Games\\GTA-TM',
+      'install.browse': '浏览…',
+      'install.browseBusy': '选择中…',
+      'install.start': '开始下载并安装',
+      'install.starting': '开始中…',
+      'install.downloading': '下载中…',
+      'install.installing': '安装中…',
+      'install.restart': '重新下载并安装',
+      'phase.prepare': '准备中',
+      'phase.download': '下载中',
+      'phase.install': '安装中',
+      'phase.done': '已完成',
+      'phase.error': '失败',
+      'phase.busy': '处理中',
+      'job.title.prepare': '正在准备下载',
+      'job.title.download': '正在下载安装包',
+      'job.title.install': '正在安装游戏',
+      'job.title.done': '下载并安装完成',
+      'job.title.error': '下载或安装失败',
+      'job.msg.prepare': '准备中…',
+      'job.msg.download': '正在从启动器根目录复制安装包…',
+      'job.msg.install': '安装包已就绪，正在运行安装程序…',
+      'job.msg.done': '游戏已安装完成，已自动设置游戏执行文件。',
+      'job.msg.doneNoExe': '安装完成，但没有自动找到 GTA-TM.exe，请到“启动游戏”手动选择。',
+      'job.msg.error': '下载或安装失败。',
+      'job.detail.install': '安装包下载完成，正在写入游戏文件，请稍候…',
+      'job.detail.exePrefix': '游戏执行文件：',
+      'job.pathPrefix': '安装路径：',
+      'job.detail.retry': '请稍后再试。',
+      'job.goLaunch': '前往启动游戏',
+      'job.openInstall': '打开安装文件夹',
+      'mods.kicker': '模组安装',
+      'mods.title': '模组安装教程',
+      'mods.badge': '支持 .js / 文件夹 / .pak',
+      'mods.lead': '把模组放进 <code>GTA-TM.exe</code> 同层的 <code>mods</code> 文件夹，不需要修改源码或重新打包。',
+      'mods.pathLabel': '模组文件夹',
+      'mods.pathFallback': '游戏文件夹\\mods',
+      'mods.step1.title': '单一 .js 文件',
+      'mods.step1.desc': '直接把 <code>.js</code> 放进 <code>mods</code> 根目录，例如 <code>mods\\hello_mod.js</code>，不需要 <code>mod.json</code>。',
+      'mods.step2.title': '模组文件夹',
+      'mods.step2.desc': '把整个模组文件夹放进 <code>mods\\模组名称\\</code>，里面可放 <code>mod.json</code>、<code>main.js</code>、<code>style.css</code> 和素材；省略 <code>mod.json</code> 时会自动加载根目录的 <code>.js</code>。',
+      'mods.step3.title': '.pak / .zip 压缩包',
+      'mods.step3.desc': '把模组内容压成 ZIP（<code>mod.json</code> 放在压缩包根目录），直接放进 <code>mods</code>；<code>.pak</code> 与 <code>.zip</code> 都支持，启动时会自动解压到 <code>mods\\.cache</code>。',
+      'mods.step4.title': '启动游戏与开关',
+      'mods.step4.desc': '回到这里点击“启动游戏”。在游戏主菜单的“设置 → 模组”可看到所有模组，总开关或单个开关改完后要重新启动游戏才会生效。',
+      'mods.note': '模组会在游戏页面执行 JavaScript，请只安装你信任的模组。',
+      'workshop.kicker': 'OFFICIAL MOD WORKSHOP',
+      'workshop.title': '官方模组工坊',
+      'workshop.desc': '浏览官方已审核的模组，查看版本与更新日志，一键安装到游戏的 mods 文件夹；原本手动安装模组的方式照样可以使用。',
+      'workshop.listKicker': 'OFFICIAL CATALOG',
+      'workshop.listTitle': '官方模组列表',
+      'workshop.badge.official': '官方审核',
+      'workshop.badge.oneClick': '一键安装／卸载',
+      'workshop.badge.manual': '保留手动安装',
+      'workshop.searchPlaceholder': '搜索模组名称、作者或说明…',
+      'workshop.refresh': '重新整理',
+      'workshop.checkUpdates': '检查更新',
+      'workshop.openMods': '打开模组文件夹',
+      'workshop.filter.all': '全部',
+      'workshop.category.graphics': '画质强化',
+      'workshop.category.missions': '任务模组',
+      'workshop.category.fun': '趣味玩法',
+      'workshop.category.example': '示例',
+      'workshop.category.other': '其他',
+      'workshop.status.ready': '已就绪',
+      'workshop.status.notConfigured': '请先设置游戏执行文件',
+      'workshop.status.count': '{count} 个模组',
+      'workshop.warning.noGame': '尚未设置 GTA-TM.exe。请先到“启动游戏”选择游戏执行文件，才能使用一键安装。',
+      'workshop.modsPath': '模组安装位置',
+      'workshop.pathFallback': '尚未设置游戏文件夹',
+      'workshop.loading': '正在读取官方模组列表…',
+      'workshop.loadFailed': '无法读取官方模组列表：',
+      'workshop.empty': '目前没有符合条件的模组，换个关键字或分类试试。',
+      'workshop.install': '安装',
+      'workshop.update': '更新',
+      'workshop.uninstall': '卸载',
+      'workshop.installing': '安装中…',
+      'workshop.uninstalling': '卸载中…',
+      'workshop.installed': '已安装',
+      'workshop.notInstalled': '未安装',
+      'workshop.updateAvailable': '可更新',
+      'workshop.manualInstalled': '已安装（手动）',
+      'workshop.packageMissing': '官方包缺失',
+      'workshop.compat': '兼容游戏 {version}',
+      'workshop.version': 'v{version}',
+      'workshop.details': '说明与更新日志',
+      'workshop.description': '模组说明',
+      'workshop.changelog': '更新日志',
+      'workshop.gameVersion': '兼容版本：{version}',
+      'workshop.installedPath': '安装位置：{path}',
+      'workshop.footnote': '<strong>提醒：</strong>安装完成后，到游戏主菜单的“设置 → 模组”可以开关模组，重新启动游戏后生效。模组会在游戏页面执行 JavaScript，请只安装官方工坊或你信任的模组。',
+      'workshop.toast.installed': '已安装“{name}”，重新启动游戏后生效。',
+      'workshop.toast.uninstalled': '已卸载“{name}”。',
+      'workshop.toast.updated': '官方模组列表已重新整理。',
+      'workshop.toast.noUpdates': '所有已安装模组都是最新版本。',
+      'workshop.toast.updatesFound': '发现 {count} 个可更新模组。',
+      'workshop.toast.loadFailed': '无法读取官方模组列表：',
+      'workshop.toast.actionFailed': '模组操作失败：',
+      'launch.kicker': 'READY TO PLAY',
+      'launch.heading': '开始游戏',
+      'launch.desc': '在下方选择游戏文件夹里的 <code>GTA-TM.exe</code>，保存后就可以从启动器一键启动。',
+      'launch.start': '启动游戏',
+      'launch.launching': '正在启动…',
+      'launch.openGameFolder': '打开游戏文件夹',
+      'launch.uninstall': '一键卸载游戏',
+      'launch.verify': '验证游戏完整性',
+      'integrity.kicker': 'VERIFY GAME FILES',
+      'integrity.confirmTitle': '要验证游戏完整性吗？',
+      'integrity.confirmDesc': '会检查游戏本体文件，以及 mods 文件夹里是不是启动器内嵌的官方工坊模组。',
+      'integrity.pathLabel': '游戏文件夹',
+      'integrity.warning': '缺失或被改动的官方文件会用内置安装包重新安装修复；只保留启动器内嵌的官方工坊模组，其他模组或遭改动的模组会被移除／还原。SAV 存档不受影响。',
+      'integrity.cancel': '取消',
+      'integrity.confirm': '开始验证',
+      'integrity.starting': '开始中…',
+      'integrity.close': '关闭',
+      'integrity.title.verifying': '正在验证游戏完整性',
+      'integrity.title.repairing': '正在修复游戏文件',
+      'integrity.title.mods': '正在检查模组',
+      'integrity.title.done': '游戏完整性验证完成',
+      'integrity.title.error': '游戏完整性验证失败',
+      'integrity.phase.verifying': '验证中',
+      'integrity.phase.repairing': '修复中',
+      'integrity.phase.mods': '检查模组',
+      'integrity.phase.done': '完成',
+      'integrity.phase.error': '失败',
+      'integrity.msg.verifying': '正在比对游戏文件与原始版本…',
+      'integrity.msg.repairing': '检测到文件与原版不同，正在用内置安装包修复…',
+      'integrity.msg.mods': '正在检查 mods 文件夹是否为启动器内嵌模组…',
+      'integrity.msg.done': '游戏文件与模组检查完成。',
+      'integrity.msg.ok': '游戏文件完整，没有发现损坏或被修改的内容。',
+      'integrity.msg.repaired': '已用内置安装包重新安装游戏，处理了 {base} 个文件问题。',
+      'integrity.msg.modsFixed': '已还原 {restored} 个官方模组，移除 {removed} 个非官方或损坏的模组文件。',
+      'integrity.msg.error': '验证或修复过程中发生错误。',
+      'integrity.btn.busy': '验证中…',
+      'integrity.detail.progress': '已检查 {checked}/{total} 个文件',
+      'integrity.detail.summary': '版本 v{version} · 游戏文件 {checked} 个 · 官方模组 {official} 个 · SAV 存档 {saves} 个（未改动）',
+      'integrity.detail.repaired': '原始检查：{damaged} 个异常文件、{extra} 个多余文件；已重新安装游戏本体。',
+      'integrity.detail.mods': '官方模组：{official} 个 · 已还原：{restored} 个 · 已移除：{removed} 个',
+      'integrity.list.baseDamaged': '异常游戏文件：',
+      'integrity.list.baseExtra': '多余游戏文件：',
+      'integrity.list.modsRestored': '已还原官方模组：',
+      'integrity.list.modsRemoved': '已移除模组文件：',
+      'integrity.toast.done': '游戏完整性验证完成。',
+      'integrity.toast.ok': '游戏文件完整，没有发现异常。',
+      'integrity.toast.repaired': '已修复游戏文件异常，游戏已还原为原版。',
+      'integrity.toast.failed': '游戏完整性验证失败：',
+      'uninstall.kicker': 'REMOVE GAME',
+      'uninstall.title': '确定要卸载游戏吗？',
+      'uninstall.desc': '将移除当前设置的《GTA: Twisted Mayhem》安装，并清除启动器里的游戏设置。',
+      'uninstall.pathLabel': '安装文件夹',
+      'uninstall.warning': '游戏本体、已安装模组与 SAV 存档都会被删除，无法恢复。之后可以重新下载安装。',
+      'uninstall.cancel': '取消',
+      'uninstall.confirm': '确认卸载',
+      'uninstall.uninstalling': '正在卸载…',
+      'game.kicker': '游戏设置',
+      'game.title': '游戏执行文件',
+      'game.status.unset': '尚未设置',
+      'game.status.set': '已设置',
+      'game.status.missing': '找不到文件',
+      'game.status.unsaved': '尚未保存',
+      'game.status.unverified': '尚未验证',
+      'game.status.disconnected': '启动器未就绪',
+      'game.label': '执行文件路径',
+      'game.placeholder': '例如 D:\\Games\\GTA-TM\\GTA-TM.exe',
+      'game.browse': '选择 GTA-TM.exe',
+      'game.browseBusy': '选择中…',
+      'game.save': '保存设置',
+      'game.meta.ready': '已设置游戏执行文件：',
+      'game.meta.missingPrefix': '之前设置的执行文件已不存在：',
+      'game.meta.missingSuffix': '，请重新选择。',
+      'game.meta.dirty': '按下“保存设置”或直接“启动游戏”即可验证并保存此路径。',
+      'game.meta.empty': '尚未选择游戏执行文件。请选择游戏文件夹里的 GTA-TM.exe。',
+      'game.meta.unavailable': '请先启动桌面版启动器。',
+      'info.kicker': '启动器信息',
+      'info.title': '启动器与安装包',
+      'info.launcherDir': '启动器根目录',
+      'info.pkgPath': '安装包路径',
+      'info.runtime': '运行环境',
+      'info.runtimeValue': 'Electron 桌面版（{platform}）',
+      'info.pkgNone': '未找到',
+      'info.openLauncher': '打开启动器文件夹',
+      'footnote': 'GTA: TWISTED MAYHEM LAUNCHER · DESKTOP EDITION',
+      'err.EMPTY_INSTALL_PATH': '请先选择或输入安装文件夹。',
+      'err.INVALID_PATH': '安装路径格式不正确，请输入完整的绝对路径。',
+      'err.PACKAGE_MISSING': '当前选择的版本找不到对应安装包。',
+      'err.VERSION_NOT_FOUND': '找不到指定的游戏版本。',
+      'err.INSTALL_DIR_UNWRITABLE': '无法写入这个安装文件夹：',
+      'err.DOWNLOAD_ACTIVE': '已有下载或安装正在进行中。',
+      'err.EMPTY_EXE': '请先选择游戏执行文件 GTA-TM.exe。',
+      'err.INVALID_EXE': '请选择 .exe 执行文件。',
+      'err.EXE_NOT_FOUND': '找不到这个执行文件：',
+      'err.NO_GAME_EXE': '尚未设置游戏执行文件。',
+      'err.GAME_NOT_FOUND': '找不到游戏执行文件：',
+      'err.LAUNCH_FAILED': '无法启动游戏：',
+      'err.OPEN_FOLDER_NO_TARGET': '尚未设置可打开的文件夹。',
+      'err.OPEN_FOLDER_NOT_FOUND': '找不到文件夹：',
+      'err.INSTALL_FAILED': '安装程序执行失败：',
+      'err.GAME_RUNNING': '请先关闭正在运行的 GTA-TM.exe，再试一次。',
+      'err.NO_UNINSTALL_TARGET': '找不到可卸载的游戏安装，请先设置游戏可执行文件。',
+      'err.UNSAFE_GAME_DIR': '这个文件夹不是安全的游戏安装位置，已取消卸载。',
+      'err.NOT_GAME_DIR': '这个文件夹看起来不是 GTA-TM 游戏安装，已取消卸载。',
+      'err.UNINSTALL_ACTIVE': '已有卸载程序正在进行中。',
+      'err.UNINSTALL_FAILED': '卸载游戏失败：',
+      'err.UNINSTALL_INCOMPLETE': '部分游戏文件无法删除，请关闭游戏或相关程序后再试：',
+      'err.INTEGRITY_ACTIVE': '已有完整性验证正在进行中。',
+      'err.INTEGRITY_MANIFEST_MISSING': '启动器缺少完整性清单，请重新安装启动器。',
+      'err.INTEGRITY_PACKAGE_MISSING': '找不到对应版本的内置安装包，无法修复。',
+      'err.INTEGRITY_PACKAGE_MISMATCH': '内置安装包与完整性清单不符，已停止修复。',
+      'err.INTEGRITY_INSTALL_FAILED': '重新安装游戏失败：',
+      'err.INTEGRITY_REPAIR_FAILED': '修复后仍有文件不一致：',
+      'err.INTEGRITY_FAILED': '完整性验证失败：',
+      'err.DIALOG_FAILED': '无法打开文件选择窗口：',
+      'err.UNEXPECTED': '启动器发生未预期的错误：',
+      'err.IPC_ERROR': '无法与启动器核心通信：',
+      'err.NO_BRIDGE': '请使用桌面版启动器打开。',
+      'err.STATUS_FAILED': '无法读取启动器状态。',
+      'err.MOD_NOT_FOUND': '找不到这个模组。',
+      'err.MOD_PACKAGE_MISSING': '官方模组包缺失，请重新安装启动器。',
+      'err.MOD_INSTALL_FAILED': '模组安装失败：',
+      'err.MOD_NOT_INSTALLED': '这个模组尚未安装。',
+      'toast.downloadDone': '下载并安装完成，已自动设置游戏执行文件。',
+      'toast.downloadDoneNoExe': '下载并安装完成，请手动选择游戏执行文件。',
+      'toast.downloadFailed': '下载或安装失败：',
+      'toast.browseFailed': '无法选择文件夹：',
+      'toast.exePickFailed': '无法选择执行文件：',
+      'toast.exeSelected': '已选择并保存游戏执行文件。',
+      'toast.exeSaved': '已保存游戏执行文件。',
+      'toast.exeSaveFailed': '无法保存游戏执行文件：',
+      'toast.launched': '游戏已启动！',
+      'toast.launchFailed': '无法启动游戏：',
+      'toast.openFolderFailed': '无法打开文件夹：',
+      'toast.startDownloadFailed': '无法开始下载：',
+      'toast.uninstalled': '游戏已卸载，启动器设置已清除。',
+      'toast.uninstallFailed': '卸载游戏失败：',
+      'toast.statusFailed': '无法读取启动器状态：'
+    },
+    en: {
+      'app.title': 'GTA: Twisted Mayhem Launcher',
+      'brand.sub': 'LAUNCHER',
+      'lang.aria': 'Language',
+      'nav.aria': 'Main navigation',
+      'nav.label': 'NAVIGATION',
+      'nav.download': 'Download Game',
+      'nav.downloadSub': 'Get & install full game',
+      'nav.launch': 'Launch Game',
+      'nav.launchSub': 'Set executable & play',
+      'nav.workshop': 'Mod Workshop',
+      'nav.workshopSub': 'Official mods, one click',
+      'service.connecting': 'Initializing',
+      'service.connectingSub': 'Electron desktop app',
+      'service.ready': 'Launcher ready',
+      'service.notReady': 'Launcher unavailable',
+      'service.readySub': 'Electron desktop app',
+      'service.notReadySub': 'Open the desktop app',
+      'launcher.ver': 'LAUNCHER v1.2.2 · WINDOWS',
+      'top.kicker': 'GTA-TM LAUNCHER',
+      'top.platform': 'Windows x64',
+      'top.versionChip': 'v1.2.0 Latest · 4 versions',
+      'view.download.title': 'Download Game',
+      'view.download.sub': 'Download and install the game in one go.',
+      'view.launch.title': 'Launch Game',
+      'view.launch.sub': 'Choose the game executable and start playing.',
+      'view.workshop.title': 'Mod Workshop',
+      'view.workshop.sub': 'Browse official mods and install them in one click.',
+      'offline.banner': 'Unable to reach the launcher core. Please open the desktop launcher.',
+      'hero.eyebrow': 'GRAND THEFT AUTO · FAN EDITION',
+      'hero.desc': 'Choose a game version and an installation folder, then start the download. The game will be installed and configured automatically.',
+      'hero.badge.os': 'Windows 10 / 11',
+      'hero.badge.edition': 'Latest + 3 Legacy',
+      'hero.badge.builtin': 'Built-in installer',
+      'pkg.label': 'Installer Package',
+      'pkg.checking': 'Checking…',
+      'pkg.reading': 'Reading launcher folder…',
+      'pkg.unavailable': 'Unavailable',
+      'pkg.unavailableMeta': 'Launcher offline',
+      'pkg.notFoundName': 'Installer not found',
+      'pkg.notFoundMeta': 'Make sure GTA-TM-Setup.exe is present',
+      'pkg.missingAlert': 'The installer for the selected version was not found. Make sure the matching GTA-TM-Setup.exe, GTA-TM-Setup-v1.1.5.exe, GTA-TM-Setup-v1.1.0.exe or GTA-TM-Setup-v1.0.0.exe is in the launcher folder.',
+      'version.label': 'Game Version',
+      'version.sub': 'Chapters 1–6 Complete Edition',
+      'versions.kicker': 'VERSION SELECT',
+      'versions.title': 'Choose the game version to install',
+      'versions.badge': '4 versions available',
+      'versions.latest.tag': 'Latest',
+      'versions.latest.name': 'Latest · Cinematic Graphics + Dynamic Weather',
+      'versions.latest.desc': 'v1.2.0 Visuals & Fixes: cinematic visuals, dynamic weather, wet streets, improved sea and fog, plus a Chapter 6 relic save fix. Also includes native ragdoll physics, tactical AI, saves, the mod loader and the official Mod Workshop.',
+      'versions.latest.sub': 'Cinematic Graphics + Dynamic Weather',
+      'versions.v115.tag': 'Legacy v1.1.5',
+      'versions.v115.name': 'v1.1.5 · Native Ragdoll + Tactical AI',
+      'versions.v115.desc': 'The previous full release: native ragdoll physics, smarter tactical AI, saves, mod loader and workshop — without the v1.2.0 cinematic visuals and dynamic weather.',
+      'versions.v115.sub': 'Native Ragdoll + Tactical AI',
+      'versions.v110.tag': 'Legacy v1.1.0',
+      'versions.v110.name': 'v1.1.0 · Chapters 1–6 (No Ragdoll)',
+      'versions.v110.desc': 'Chapters 1–6 complete edition: saves, mod loader and workshop included, but no native ragdoll engine, tactical AI or v1.2.0 visual upgrades.',
+      'versions.v110.sub': 'Chapters 1–6 · No Ragdoll Engine',
+      'versions.v100.tag': 'Legacy v1.0.0',
+      'versions.v100.name': 'v1.0.0 · First Major Release',
+      'versions.v100.desc': 'First major release: chapter select with instant chapter jumping; no mod loader, no save system and no official Mod Workshop.',
+      'versions.v100.sub': 'First Major Release · Chapter Jump',
+      'versions.selected': 'Selected',
+      'versions.select': 'Select this version',
+      'versions.missing': 'Installer missing',
+      'versions.ready': 'Installer ready',
+      'job.versionPrefix': 'Version: ',
+      'pkgState.label': 'Package Status',
+      'pkgState.ready': 'Ready',
+      'pkgState.readySub': 'In launcher folder',
+      'pkgState.missing': 'Missing',
+      'pkgState.missingSub': 'Launcher folder',
+      'install.kicker': 'INSTALL FOLDER',
+      'install.title': 'Choose where to install the game',
+      'install.hint': '1 GB free space recommended',
+      'install.label': 'Install path (full absolute path)',
+      'install.placeholder': 'e.g. D:\\Games\\GTA-TM',
+      'install.browse': 'Browse…',
+      'install.browseBusy': 'Choosing…',
+      'install.start': 'Download & Install',
+      'install.starting': 'Starting…',
+      'install.downloading': 'Downloading…',
+      'install.installing': 'Installing…',
+      'install.restart': 'Download & Install Again',
+      'phase.prepare': 'Preparing',
+      'phase.download': 'Downloading',
+      'phase.install': 'Installing',
+      'phase.done': 'Completed',
+      'phase.error': 'Failed',
+      'phase.busy': 'Working',
+      'job.title.prepare': 'Preparing download',
+      'job.title.download': 'Downloading installer',
+      'job.title.install': 'Installing game',
+      'job.title.done': 'Download & installation complete',
+      'job.title.error': 'Download or installation failed',
+      'job.msg.prepare': 'Preparing…',
+      'job.msg.download': 'Copying the installer from the launcher folder…',
+      'job.msg.install': 'Installer is ready. Running setup…',
+      'job.msg.done': 'Installation complete. Game executable configured.',
+      'job.msg.doneNoExe': 'Installation complete, but GTA-TM.exe was not found automatically. Select it under Launch Game.',
+      'job.msg.error': 'Download or installation failed.',
+      'job.detail.install': 'Download complete. Writing game files, please wait…',
+      'job.detail.exePrefix': 'Game executable: ',
+      'job.pathPrefix': 'Install path: ',
+      'job.detail.retry': 'Please try again later.',
+      'job.goLaunch': 'Go to Launch Game',
+      'job.openInstall': 'Open Install Folder',
+      'mods.kicker': 'MODS',
+      'mods.title': 'Mod Installation Guide',
+      'mods.badge': 'Supports .js / folders / .pak',
+      'mods.lead': 'Place mods in the <code>mods</code> folder next to <code>GTA-TM.exe</code>. No source changes or repacking required.',
+      'mods.pathLabel': 'Mods folder',
+      'mods.pathFallback': 'Game folder\\mods',
+      'mods.step1.title': 'Single .js file',
+      'mods.step1.desc': 'Drop a <code>.js</code> file into the root of <code>mods</code>, e.g. <code>mods\\hello_mod.js</code>. No <code>mod.json</code> is needed.',
+      'mods.step2.title': 'Mod folder',
+      'mods.step2.desc': 'Place the whole mod folder at <code>mods\\ModName\\</code> with <code>mod.json</code>, <code>main.js</code>, <code>style.css</code>, and assets. If <code>mod.json</code> is omitted, <code>.js</code> files in the folder root are loaded automatically.',
+      'mods.step3.title': '.pak / .zip archive',
+      'mods.step3.desc': 'Zip the mod contents with <code>mod.json</code> at the archive root and place it in <code>mods</code>. Both <code>.pak</code> and <code>.zip</code> work; archives are extracted to <code>mods\\.cache</code> on launch.',
+      'mods.step4.title': 'Launch & toggle',
+      'mods.step4.desc': 'Return here and click “Launch Game”. In the game main menu, open “Settings → Mods” to see all mods. Changes to the master switch or individual switches take effect after restarting the game.',
+      'mods.note': 'Mods run JavaScript inside the game page. Only install mods you trust.',
+      'workshop.kicker': 'OFFICIAL MOD WORKSHOP',
+      'workshop.title': 'Official Mod Workshop',
+      'workshop.desc': 'Browse reviewed official mods, check versions and changelogs, and install them into the game mods folder with one click. Manual mod installation keeps working as before.',
+      'workshop.listKicker': 'OFFICIAL CATALOG',
+      'workshop.listTitle': 'Official Mods',
+      'workshop.badge.official': 'Officially reviewed',
+      'workshop.badge.oneClick': 'One-click install / uninstall',
+      'workshop.badge.manual': 'Manual installs still supported',
+      'workshop.searchPlaceholder': 'Search mod name, author, or description…',
+      'workshop.refresh': 'Refresh',
+      'workshop.checkUpdates': 'Check for Updates',
+      'workshop.openMods': 'Open Mods Folder',
+      'workshop.filter.all': 'All',
+      'workshop.category.graphics': 'Graphics',
+      'workshop.category.missions': 'Missions',
+      'workshop.category.fun': 'Fun & Powers',
+      'workshop.category.example': 'Sample',
+      'workshop.category.other': 'Other',
+      'workshop.status.ready': 'Ready',
+      'workshop.status.notConfigured': 'Set game executable first',
+      'workshop.status.count': '{count} mods',
+      'workshop.warning.noGame': 'GTA-TM.exe is not configured yet. Go to Launch Game and select the game executable before using one-click install.',
+      'workshop.modsPath': 'Mods install location',
+      'workshop.pathFallback': 'Game folder not configured',
+      'workshop.loading': 'Loading the official mod catalog…',
+      'workshop.loadFailed': 'Unable to load the official mod catalog: ',
+      'workshop.empty': 'No mods match the current filters. Try another keyword or category.',
+      'workshop.install': 'Install',
+      'workshop.update': 'Update',
+      'workshop.uninstall': 'Uninstall',
+      'workshop.installing': 'Installing…',
+      'workshop.uninstalling': 'Uninstalling…',
+      'workshop.installed': 'Installed',
+      'workshop.notInstalled': 'Not installed',
+      'workshop.updateAvailable': 'Update available',
+      'workshop.manualInstalled': 'Installed (manual)',
+      'workshop.packageMissing': 'Package missing',
+      'workshop.compat': 'Game {version} compatible',
+      'workshop.version': 'v{version}',
+      'workshop.details': 'Details & changelog',
+      'workshop.description': 'Description',
+      'workshop.changelog': 'Changelog',
+      'workshop.gameVersion': 'Game version: {version}',
+      'workshop.installedPath': 'Installed at: {path}',
+      'workshop.footnote': '<strong>Note:</strong> After installing, open “Settings → Mods” in the game main menu to toggle mods. Changes take effect after restarting the game. Mods run JavaScript inside the game page — only install mods from the official workshop or ones you trust.',
+      'workshop.toast.installed': 'Installed “{name}”. Restart the game to apply it.',
+      'workshop.toast.uninstalled': 'Uninstalled “{name}”.',
+      'workshop.toast.updated': 'Official mod catalog refreshed.',
+      'workshop.toast.noUpdates': 'All installed mods are up to date.',
+      'workshop.toast.updatesFound': '{count} mod update(s) available.',
+      'workshop.toast.loadFailed': 'Unable to load the official mod catalog: ',
+      'workshop.toast.actionFailed': 'Mod operation failed: ',
+      'launch.kicker': 'READY TO PLAY',
+      'launch.heading': 'Start Playing',
+      'launch.desc': 'Select <code>GTA-TM.exe</code> from your game folder below, save it, and launch with one click.',
+      'launch.start': 'Launch Game',
+      'launch.launching': 'Launching…',
+      'launch.openGameFolder': 'Open Game Folder',
+      'launch.verify': 'Verify Game Integrity',
+      'integrity.kicker': 'VERIFY GAME FILES',
+      'integrity.confirmTitle': 'Verify game integrity?',
+      'integrity.confirmDesc': 'This checks the base game files and whether the mods folder contains only the launcher\'s bundled workshop mods.',
+      'integrity.pathLabel': 'Game folder',
+      'integrity.warning': 'Missing or modified base files will be repaired by reinstalling from the bundled installer. Only bundled workshop mods are kept; other mods or modified mods will be removed or restored. SAV saves are not touched.',
+      'integrity.cancel': 'Cancel',
+      'integrity.confirm': 'Start Verification',
+      'integrity.starting': 'Starting…',
+      'integrity.close': 'Close',
+      'integrity.title.verifying': 'Verifying game integrity',
+      'integrity.title.repairing': 'Repairing game files',
+      'integrity.title.mods': 'Checking mods',
+      'integrity.title.done': 'Integrity verification complete',
+      'integrity.title.error': 'Integrity verification failed',
+      'integrity.phase.verifying': 'Verifying',
+      'integrity.phase.repairing': 'Repairing',
+      'integrity.phase.mods': 'Checking mods',
+      'integrity.phase.done': 'Done',
+      'integrity.phase.error': 'Failed',
+      'integrity.msg.verifying': 'Comparing game files against the original version…',
+      'integrity.msg.repairing': 'Files differ from the original. Repairing with the bundled installer…',
+      'integrity.msg.mods': 'Checking whether the mods folder contains only bundled mods…',
+      'integrity.msg.done': 'Game files and mods check complete.',
+      'integrity.msg.ok': 'Game files are intact. Nothing was damaged or modified.',
+      'integrity.msg.repaired': 'Reinstalled the game from the bundled installer and resolved {base} file issue(s).',
+      'integrity.msg.modsFixed': 'Restored {restored} bundled mods and removed {removed} non-bundled or damaged mod files.',
+      'integrity.msg.error': 'An error occurred during verification or repair.',
+      'integrity.btn.busy': 'Verifying…',
+      'integrity.detail.progress': 'Checked {checked}/{total} files',
+      'integrity.detail.summary': 'Version v{version} · {checked} game files · {official} bundled mods · {saves} SAV saves (untouched)',
+      'integrity.detail.repaired': 'Initial check: {damaged} abnormal files, {extra} extra files; reinstalled the base game.',
+      'integrity.detail.mods': 'Bundled mods: {official} · restored: {restored} · removed: {removed}',
+      'integrity.list.baseDamaged': 'Abnormal game files: ',
+      'integrity.list.baseExtra': 'Extra game files: ',
+      'integrity.list.modsRestored': 'Restored bundled mods: ',
+      'integrity.list.modsRemoved': 'Removed mod files: ',
+      'integrity.toast.done': 'Game integrity verification complete.',
+      'integrity.toast.ok': 'Game files are intact.',
+      'integrity.toast.repaired': 'Game files were repaired and restored to the original version.',
+      'integrity.toast.failed': 'Game integrity verification failed: ',
+      'launch.uninstall': 'Uninstall Game',
+      'uninstall.kicker': 'REMOVE GAME',
+      'uninstall.title': 'Uninstall the game?',
+      'uninstall.desc': 'This will remove the configured GTA: Twisted Mayhem installation and clear the game settings in the launcher.',
+      'uninstall.pathLabel': 'Install folder',
+      'uninstall.warning': 'The game, installed mods and SAV save data will all be deleted permanently. You can download and install it again afterward.',
+      'uninstall.cancel': 'Cancel',
+      'uninstall.confirm': 'Uninstall',
+      'uninstall.uninstalling': 'Uninstalling…',
+      'game.kicker': 'GAME SETTINGS',
+      'game.title': 'Game Executable',
+      'game.status.unset': 'Not set',
+      'game.status.set': 'Configured',
+      'game.status.missing': 'File not found',
+      'game.status.unsaved': 'Unsaved',
+      'game.status.unverified': 'Not verified',
+      'game.status.disconnected': 'Launcher unavailable',
+      'game.label': 'Executable path',
+      'game.placeholder': 'e.g. D:\\Games\\GTA-TM\\GTA-TM.exe',
+      'game.browse': 'Select GTA-TM.exe',
+      'game.browseBusy': 'Choosing…',
+      'game.save': 'Save',
+      'game.meta.ready': 'Game executable: ',
+      'game.meta.missingPrefix': 'Previously configured executable no longer exists: ',
+      'game.meta.missingSuffix': '. Please choose it again.',
+      'game.meta.dirty': 'Click “Save” or “Launch Game” to verify and save this path.',
+      'game.meta.empty': 'No executable selected. Choose GTA-TM.exe from the game folder.',
+      'game.meta.unavailable': 'Please open the desktop launcher.',
+      'info.kicker': 'LAUNCHER INFO',
+      'info.title': 'Launcher & Installer Package',
+      'info.launcherDir': 'Launcher folder',
+      'info.pkgPath': 'Installer path',
+      'info.runtime': 'Runtime',
+      'info.runtimeValue': 'Electron Desktop ({platform})',
+      'info.pkgNone': 'Not found',
+      'info.openLauncher': 'Open Launcher Folder',
+      'footnote': 'GTA: TWISTED MAYHEM LAUNCHER · DESKTOP EDITION',
+      'err.EMPTY_INSTALL_PATH': 'Please choose or enter an installation folder.',
+      'err.INVALID_PATH': 'Invalid install path. Enter a full absolute path.',
+      'err.PACKAGE_MISSING': 'Installer for the selected version was not found.',
+      'err.VERSION_NOT_FOUND': 'Game version not found.',
+      'err.INSTALL_DIR_UNWRITABLE': 'Cannot write to this install folder: ',
+      'err.DOWNLOAD_ACTIVE': 'A download or installation is already in progress.',
+      'err.EMPTY_EXE': 'Please choose GTA-TM.exe first.',
+      'err.INVALID_EXE': 'Please choose an .exe file.',
+      'err.EXE_NOT_FOUND': 'Executable not found: ',
+      'err.NO_GAME_EXE': 'No game executable is configured.',
+      'err.GAME_NOT_FOUND': 'Game executable not found: ',
+      'err.LAUNCH_FAILED': 'Unable to launch the game: ',
+      'err.OPEN_FOLDER_NO_TARGET': 'No folder is available to open.',
+      'err.OPEN_FOLDER_NOT_FOUND': 'Folder not found: ',
+      'err.INSTALL_FAILED': 'Installation failed: ',
+      'err.GAME_RUNNING': 'Please close the running GTA-TM.exe and try again.',
+      'err.NO_UNINSTALL_TARGET': 'No uninstallable game installation found. Set the game executable first.',
+      'err.UNSAFE_GAME_DIR': 'That folder is not a safe game installation location, so uninstall was cancelled.',
+      'err.NOT_GAME_DIR': 'That folder does not look like a GTA-TM installation, so uninstall was cancelled.',
+      'err.UNINSTALL_ACTIVE': 'An uninstall is already in progress.',
+      'err.UNINSTALL_FAILED': 'Game uninstall failed: ',
+      'err.UNINSTALL_INCOMPLETE': 'Some game files could not be deleted. Close the game or related programs and try again: ',
+      'err.INTEGRITY_ACTIVE': 'An integrity verification is already in progress.',
+      'err.INTEGRITY_MANIFEST_MISSING': 'The launcher is missing its integrity manifest. Please reinstall the launcher.',
+      'err.INTEGRITY_PACKAGE_MISSING': 'The bundled installer for this game version could not be found, so repair is unavailable.',
+      'err.INTEGRITY_PACKAGE_MISMATCH': 'The bundled installer does not match the integrity manifest. Repair was stopped.',
+      'err.INTEGRITY_INSTALL_FAILED': 'Game reinstall failed: ',
+      'err.INTEGRITY_REPAIR_FAILED': 'Some files still did not match after repair: ',
+      'err.INTEGRITY_FAILED': 'Integrity verification failed: ',
+      'err.DIALOG_FAILED': 'Unable to open the file picker: ',
+      'err.UNEXPECTED': 'Unexpected launcher error: ',
+      'err.IPC_ERROR': 'Unable to communicate with the launcher core: ',
+      'err.NO_BRIDGE': 'Please open the desktop launcher.',
+      'err.STATUS_FAILED': 'Unable to read launcher status.',
+      'err.MOD_NOT_FOUND': 'This mod was not found.',
+      'err.MOD_PACKAGE_MISSING': 'The official mod package is missing. Please reinstall the launcher.',
+      'err.MOD_INSTALL_FAILED': 'Mod installation failed: ',
+      'err.MOD_NOT_INSTALLED': 'This mod is not installed.',
+      'toast.downloadDone': 'Download and installation complete. Game executable configured.',
+      'toast.downloadDoneNoExe': 'Download and installation complete. Please select the game executable.',
+      'toast.downloadFailed': 'Download or installation failed: ',
+      'toast.browseFailed': 'Unable to choose folder: ',
+      'toast.exePickFailed': 'Unable to choose executable: ',
+      'toast.exeSelected': 'Executable selected and saved.',
+      'toast.exeSaved': 'Executable saved.',
+      'toast.exeSaveFailed': 'Unable to save executable: ',
+      'toast.launched': 'Game launched!',
+      'toast.launchFailed': 'Unable to launch the game: ',
+      'toast.openFolderFailed': 'Unable to open folder: ',
+      'toast.startDownloadFailed': 'Unable to start download: ',
+      'toast.uninstalled': 'Game uninstalled and launcher settings cleared.',
+      'toast.uninstallFailed': 'Game uninstall failed: ',
+      'toast.statusFailed': 'Unable to read launcher status: '
+    }
+  };
+
+  const state = {
+    lang: 'zh-Hant',
+    online: null,
+    status: null,
+    view: 'download',
+    job: null,
+    jobTimer: null,
+    selectedVersion: '',
+    lastSuggestedPath: '',
+    gameInputDirty: false,
+    installInputDirty: false,
+    launching: false,
+    uninstalling: false,
+    toastTimer: null,
+    integrityUi: {
+      visible: false,
+      busy: false,
+      job: null,
+      timer: null,
+      toastShown: false,
+      dismissedId: 0,
+      modalOpen: false
+    },
+    workshop: {
+      data: null,
+      loading: false,
+      filter: 'all',
+      search: '',
+      busyId: '',
+      busyAction: ''
+    }
+  };
+
+  function normalizeLang(lang) {
+    return LANG_CODES.includes(lang) ? lang : 'zh-Hant';
+  }
+
+  function loadSavedLang() {
+    try {
+      return normalizeLang(localStorage.getItem(LANG_KEY) || 'zh-Hant');
+    } catch (err) {
+      return 'zh-Hant';
+    }
+  }
+
+  function saveLang() {
+    try { localStorage.setItem(LANG_KEY, state.lang); } catch (err) { /* ignore */ }
+  }
+
+  function t(key, vars) {
+    const table = I18N[state.lang] || I18N['zh-Hant'];
+    let value = table[key];
+    if (value === undefined) value = I18N['zh-Hant'][key];
+    if (value === undefined) value = key;
+    if (vars) {
+      value = value.replace(/\{(\w+)\}/g, (m, name) => (vars[name] !== undefined ? String(vars[name]) : m));
+    }
+    return value;
+  }
+
+  function errorText(data) {
+    if (!data) return t('err.UNEXPECTED');
+    const code = data.code || '';
+    const detail = data.detail || '';
+    const hasCode = code && Object.prototype.hasOwnProperty.call(I18N[state.lang], 'err.' + code);
+    if (hasCode) {
+      let base = t('err.' + code);
+      if (detail) return base + detail;
+      return base.replace(/[：:]\s*$/, '');
+    }
+    if (data.error) return String(data.error);
+    if (detail) return t('err.UNEXPECTED') + detail;
+    return t('err.UNEXPECTED');
+  }
+
+  function formatBytes(n) {
+    if (!Number.isFinite(n) || n <= 0) return '0 B';
+    if (n < 1024) return n + ' B';
+    if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KB';
+    if (n < 1024 * 1024 * 1024) return (n / 1024 / 1024).toFixed(1) + ' MB';
+    return (n / 1024 / 1024 / 1024).toFixed(2) + ' GB';
+  }
+
+  function formatDate(iso) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '';
+    const p = (v) => String(v).padStart(2, '0');
+    return d.getFullYear() + '/' + p(d.getMonth() + 1) + '/' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
+  function showToast(message, type) {
+    const el = $('toast');
+    el.textContent = message;
+    el.className = 'toast show' + (type ? ' ' + type : '');
+    clearTimeout(state.toastTimer);
+    state.toastTimer = setTimeout(() => {
+      el.className = 'toast' + (type ? ' ' + type : '');
+    }, 3600);
+  }
+
+  function updateServiceUi() {
+    const dot = $('serviceDot');
+    const online = state.online;
+    dot.classList.toggle('online', online === true);
+    dot.classList.toggle('offline', online === false);
+    if (online === true) {
+      $('serviceTitle').textContent = t('service.ready');
+      $('serviceSub').textContent = t('service.readySub');
+    } else if (online === false) {
+      $('serviceTitle').textContent = t('service.notReady');
+      $('serviceSub').textContent = t('service.notReadySub');
+    } else {
+      $('serviceTitle').textContent = t('service.connecting');
+      $('serviceSub').textContent = t('service.connectingSub');
+    }
+    $('offlineBanner').classList.toggle('hidden', online !== false);
+  }
+
+  function setOnline(online) {
+    state.online = online;
+    updateServiceUi();
+  }
+
+  async function callApi(method, ...args) {
+    const bridge = window.launcherAPI;
+    if (!bridge || typeof bridge[method] !== 'function') {
+      setOnline(false);
+      return { ok: false, code: 'NO_BRIDGE' };
+    }
+    try {
+      const data = await bridge[method](...args);
+      return data || { ok: false, code: 'UNEXPECTED' };
+    } catch (err) {
+      return { ok: false, code: 'IPC_ERROR', detail: err && err.message ? err.message : String(err) };
+    }
+  }
+
+  function applyI18nAttributes() {
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.dataset.i18n;
+      if (key) el.textContent = t(key);
+    });
+    document.querySelectorAll('[data-i18n-html]').forEach((el) => {
+      const key = el.dataset.i18nHtml;
+      if (key) el.innerHTML = t(key);
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+      const key = el.dataset.i18nPlaceholder;
+      if (key) el.setAttribute('placeholder', t(key));
+    });
+    document.querySelectorAll('[data-i18n-aria-label]').forEach((el) => {
+      const key = el.dataset.i18nAriaLabel;
+      if (key) el.setAttribute('aria-label', t(key));
+    });
+  }
+
+  function platformLabel() {
+    const s = state.status;
+    const p = s && s.platform ? s.platform : (navigator.platform || '');
+    if (/win/i.test(p)) return 'Windows';
+    if (/darwin|mac/i.test(p)) return 'macOS';
+    if (/linux/i.test(p)) return 'Linux';
+    return p || 'Windows';
+  }
+
+  function renderInfoUi() {
+    const s = state.status;
+    const version = currentVersion();
+    const pkg = selectedPackage();
+    $('launcherDirText').textContent = s && s.launcherDir ? s.launcherDir : '—';
+    $('pkgPathText').textContent = pkg && pkg.path ? pkg.path : (s ? t('info.pkgNone') : '—');
+    const versionKey = version ? versionKeyById(version.id) : 'latest';
+    $('infoVersionName').textContent = version && version.version ? version.version : '—';
+    $('infoVersionSub').textContent = version ? t('versions.' + versionKey + '.sub') : t('version.sub');
+    if (s && s.ok) {
+      $('serviceText').textContent = t('info.runtimeValue', { platform: platformLabel() });
+    } else if (state.online === false) {
+      $('serviceText').textContent = t('service.notReady');
+    } else {
+      $('serviceText').textContent = t('service.connecting');
+    }
+    const modsPath = $('modsPathText');
+    if (modsPath) {
+      if (s && s.ok && s.gameDir) {
+        modsPath.textContent = s.gameDir.replace(/[\\/]+$/, '') + '\\mods';
+      } else {
+        modsPath.textContent = t('mods.pathFallback');
+      }
+    }
+  }
+
+  function setLabeledButtonBusy(btn, busy, idleKey, busyKey) {
+    if (!btn) return;
+    btn.disabled = busy;
+    const label = btn.querySelector('[data-i18n]');
+    if (label) {
+      const key = busy ? busyKey : idleKey;
+      label.dataset.i18n = key;
+      label.textContent = t(key);
+    }
+  }
+
+  function setPageHeader() {
+    const view = ['download', 'launch', 'workshop'].includes(state.view) ? state.view : 'download';
+    $('pageTitle').textContent = t('view.' + view + '.title');
+    $('pageSub').textContent = t('view.' + view + '.sub');
+  }
+
+  function switchView(view) {
+    if (view !== 'download' && view !== 'launch' && view !== 'workshop') view = 'download';
+    state.view = view;
+    document.querySelectorAll('.nav-item').forEach((b) => b.classList.toggle('active', b.dataset.view === view));
+    document.querySelectorAll('.view').forEach((s) => s.classList.toggle('active', s.id === 'view-' + view));
+    setPageHeader();
+    if (location.hash !== '#' + view) {
+      try { history.replaceState(null, '', '#' + view); } catch (e) { /* ignore */ }
+    }
+    if (view === 'launch') updateGameUi();
+    if (view === 'workshop') refreshWorkshop(false);
+  }
+
+  function versionKeyById(id) {
+    if (id === 'v1.0.0') return 'v100';
+    if (id === 'v1.1.0') return 'v110';
+    if (id === 'v1.1.5') return 'v115';
+    return 'latest';
+  }
+
+  function versionNameById(id) {
+    return t('versions.' + versionKeyById(id) + '.name');
+  }
+
+  function getVersionList() {
+    const s = state.status;
+    if (s && s.ok && Array.isArray(s.versions) && s.versions.length) return s.versions;
+    if (s && s.ok && s.package) {
+      return [{
+        id: s.defaultVersionId || 'latest',
+        version: '1.2.0',
+        legacy: false,
+        available: true,
+        package: s.package,
+        recommendedInstallPath: s.suggestedInstallPath || ''
+      }];
+    }
+    return [];
+  }
+
+  function currentVersion() {
+    const list = getVersionList();
+    if (!list.length) return null;
+    return list.find((v) => v.id === state.selectedVersion) || null;
+  }
+
+  function selectedPackage() {
+    const version = currentVersion();
+    if (version) return version.package || null;
+    const s = state.status;
+    return s && s.ok ? s.package || null : null;
+  }
+
+  function renderVersionUi() {
+    const grid = $('versionGrid');
+    if (!grid) return;
+    const versions = getVersionList();
+    const j = state.job;
+    const busy = !!(j && ACTIVE_STATES.includes(j.status));
+    grid.innerHTML = versions.map((v) => {
+      const key = versionKeyById(v.id);
+      const selected = v.id === state.selectedVersion;
+      const pkg = v.package;
+      const missing = !pkg;
+      const classes = ['mod-card', 'version-card'];
+      if (v.legacy) classes.push('legacy');
+      if (selected) classes.push('selected');
+      if (missing) classes.push('missing');
+      if (busy) classes.push('disabled');
+      const pkgLine = 'v' + (v.version || '') + ' · ' + (pkg ? pkg.name : t('versions.missing'));
+      const icon = 'v' + (v.version || '');
+      const pillClass = v.legacy ? 'mod-pill' : 'mod-pill official';
+      return '<div class="' + classes.join(' ') + '" role="button" tabindex="' + (busy ? '-1' : '0') + '" data-version-id="' + escapeHtml(v.id) + '" aria-pressed="' + (selected ? 'true' : 'false') + '" aria-disabled="' + (busy ? 'true' : 'false') + '">' +
+        '<div class="mod-card-head">' +
+          '<div class="mod-icon" aria-hidden="true">' + icon + '</div>' +
+          '<div class="mod-title-block">' +
+            '<h4 class="mod-name">' + escapeHtml(t('versions.' + key + '.name')) + '</h4>' +
+            '<div class="mod-author">' + escapeHtml(pkgLine) + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="mod-meta">' +
+          '<span class="' + pillClass + '">' + escapeHtml(t('versions.' + key + '.tag')) + '</span>' +
+          (pkg ? '<span class="mod-pill">' + escapeHtml(pkg.sizeText) + '</span>' : '') +
+        '</div>' +
+        '<p class="mod-summary">' + escapeHtml(t('versions.' + key + '.desc')) + '</p>' +
+        '<div class="mod-card-foot">' +
+          '<span class="mod-pill version-pill">' + escapeHtml(pkg ? t('versions.ready') : t('versions.missing')) + '</span>' +
+          '<span class="version-check">' + (selected ? '● ' : '○ ') + escapeHtml(selected ? t('versions.selected') : t('versions.select')) + '</span>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  function renderPackageUi() {
+    const s = state.status;
+    const pkgCard = $('pkgCard');
+    const pkgStateCard = $('pkgStateCard');
+
+    if (!s || !s.ok) {
+      if (state.online === false) {
+        $('pkgName').textContent = t('pkg.unavailable');
+        $('pkgMeta').textContent = t('pkg.unavailableMeta');
+        $('pkgStateText').textContent = t('pkg.unavailable');
+        $('pkgStateSub').textContent = t('pkgState.missingSub');
+      } else {
+        $('pkgName').textContent = t('pkg.checking');
+        $('pkgMeta').textContent = t('pkg.reading');
+        $('pkgStateText').textContent = t('pkg.checking');
+        $('pkgStateSub').textContent = t('pkgState.missingSub');
+      }
+      pkgCard.className = 'info-card';
+      pkgStateCard.className = 'info-card';
+      $('pkgMissing').classList.add('hidden');
+      renderVersionUi();
+      return;
+    }
+
+    const pkg = selectedPackage();
+    if (pkg) {
+      $('pkgName').textContent = pkg.name;
+      const dt = formatDate(pkg.modifiedAt);
+      $('pkgMeta').textContent = pkg.sizeText + (dt ? ' · ' + dt : '');
+      $('pkgStateText').textContent = t('pkgState.ready');
+      $('pkgStateSub').textContent = t('pkgState.readySub');
+      pkgCard.className = 'info-card';
+      pkgStateCard.className = 'info-card good';
+      $('pkgMissing').classList.add('hidden');
+    } else {
+      $('pkgName').textContent = t('pkg.notFoundName');
+      $('pkgMeta').textContent = t('pkg.notFoundMeta');
+      $('pkgStateText').textContent = t('pkgState.missing');
+      $('pkgStateSub').textContent = t('pkgState.missingSub');
+      pkgCard.className = 'info-card bad';
+      pkgStateCard.className = 'info-card bad';
+      $('pkgMissing').textContent = t('pkg.missingAlert');
+      $('pkgMissing').classList.remove('hidden');
+    }
+    renderVersionUi();
+  }
+
+  function updateGameUi() {
+    const s = state.status;
+    const input = $('gameExeInput');
+    const savedExe = s && s.gameExe ? s.gameExe : '';
+    if (s && s.ok && !state.gameInputDirty && document.activeElement !== input) {
+      input.value = savedExe;
+    }
+    const chip = $('gameStatusChip');
+    const meta = $('gameMeta');
+    const launchBtn = $('btnLaunch');
+    const openBtn = $('btnOpenGameFolder');
+    const uninstallBtn = $('btnUninstallGame');
+    const verifyBtn = $('btnVerifyIntegrity');
+    const verifyText = $('btnVerifyIntegrityText');
+    const current = input.value.trim();
+    const downloadActive = !!(state.job && ACTIVE_STATES.includes(state.job.status));
+    const lock = !!state.uninstalling || !!state.integrityUi.busy || downloadActive;
+    const uninstallInfo = s && s.ok && s.uninstall ? s.uninstall : null;
+    const canUninstall = !!(uninstallInfo && uninstallInfo.available);
+    const canVerify = !!(s && s.ok && s.gameExists && s.gameDir);
+
+    if (uninstallBtn) uninstallBtn.disabled = !canUninstall || lock;
+    if (verifyBtn) verifyBtn.disabled = !canVerify || lock;
+    if (verifyText) verifyText.textContent = state.integrityUi.busy ? t('integrity.btn.busy') : t('launch.verify');
+    $('btnBrowseGame').disabled = lock;
+    $('btnSaveGame').disabled = lock;
+
+    if (!s || !s.ok) {
+      chip.className = 'status-chip off';
+      chip.textContent = t('game.status.disconnected');
+      meta.className = 'game-meta';
+      meta.textContent = t('game.meta.unavailable');
+      launchBtn.disabled = true;
+      openBtn.disabled = true;
+      if (verifyBtn) verifyBtn.disabled = true;
+      return;
+    }
+
+    if (s.gameExists && (!current || current === savedExe)) {
+      chip.className = 'status-chip on';
+      chip.textContent = t('game.status.set');
+      meta.className = 'game-meta ok';
+      meta.textContent = t('game.meta.ready') + savedExe;
+      launchBtn.disabled = lock;
+      openBtn.disabled = lock;
+    } else if (savedExe && !s.gameExists && (!current || current === savedExe)) {
+      chip.className = 'status-chip warn';
+      chip.textContent = t('game.status.missing');
+      meta.className = 'game-meta bad';
+      meta.textContent = t('game.meta.missingPrefix') + savedExe + t('game.meta.missingSuffix');
+      launchBtn.disabled = true;
+      openBtn.disabled = true;
+    } else if (current) {
+      chip.className = 'status-chip off';
+      chip.textContent = state.gameInputDirty ? t('game.status.unsaved') : t('game.status.unverified');
+      meta.className = 'game-meta';
+      meta.textContent = t('game.meta.dirty');
+      launchBtn.disabled = lock;
+      openBtn.disabled = true;
+    } else {
+      chip.className = 'status-chip off';
+      chip.textContent = t('game.status.unset');
+      meta.className = 'game-meta';
+      meta.textContent = t('game.meta.empty');
+      launchBtn.disabled = true;
+      openBtn.disabled = true;
+    }
+  }
+
+  function updateDownloadButton() {
+    const btn = $('btnStartDownload');
+    const text = $('btnStartDownloadText');
+    const spinner = btn.querySelector('.spinner');
+    const s = state.status;
+    const j = state.job;
+    const hasPkg = !!(s && s.ok && selectedPackage());
+    const active = !!(j && ACTIVE_STATES.includes(j.status));
+    const verifyActive = !!state.integrityUi.busy;
+    if (active || verifyActive) {
+      btn.disabled = true;
+      if (spinner) spinner.style.display = 'inline-block';
+      text.textContent = verifyActive ? t('integrity.btn.busy') : (j.phase === 'install' ? t('install.installing') : t('install.downloading'));
+    } else {
+      btn.disabled = !hasPkg;
+      if (spinner) spinner.style.display = 'none';
+      const sameAsJob = !!(j && j.versionId && j.versionId === state.selectedVersion);
+      text.textContent = (j && j.status === 'done' && (!j.versionId || sameAsJob)) ? t('install.restart') : t('install.start');
+    }
+  }
+
+  function selectVersion(versionId) {
+    const list = getVersionList();
+    const target = list.find((v) => v.id === versionId);
+    if (!target) return;
+    if (state.job && ACTIVE_STATES.includes(state.job.status)) return;
+    if (state.integrityUi.busy) return;
+    if (state.selectedVersion === versionId) return;
+    state.selectedVersion = versionId;
+
+    const installInput = $('installPath');
+    const rec = target.recommendedInstallPath || '';
+    const current = installInput.value.trim();
+    if (rec && (!state.installInputDirty || !current || current === state.lastSuggestedPath)) {
+      installInput.value = rec;
+      state.installInputDirty = false;
+      state.lastSuggestedPath = rec;
+    }
+
+    renderPackageUi();
+    renderInfoUi();
+    updateDownloadButton();
+  }
+
+  function applyStatus(s) {
+    if (!s || !s.ok) return;
+    state.status = s;
+    const versions = Array.isArray(s.versions) ? s.versions : [];
+    if (!state.selectedVersion || !versions.some((v) => v.id === state.selectedVersion)) {
+      const preferredId = s.defaultVersionId || 'latest';
+      const preferred = versions.find((v) => v.id === preferredId);
+      const firstAvailable = versions.find((v) => v.available);
+      state.selectedVersion = (preferred || firstAvailable || versions[0] || { id: preferredId }).id;
+    }
+    renderPackageUi();
+
+    const selected = currentVersion();
+    const suggested = (selected && selected.recommendedInstallPath) || s.suggestedInstallPath || '';
+    const installInput = $('installPath');
+    if (!state.installInputDirty && document.activeElement !== installInput && suggested) {
+      installInput.value = suggested;
+      state.lastSuggestedPath = suggested;
+    }
+
+    const gameInput = $('gameExeInput');
+    if (!state.gameInputDirty && document.activeElement !== gameInput) {
+      gameInput.value = s.gameExe || '';
+    }
+
+    renderInfoUi();
+    updateGameUi();
+    updateDownloadButton();
+    if (state.view === 'workshop') refreshWorkshop(false);
+
+    if (s.download && !s.download.idle) {
+      applyJob(s.download);
+      if (ACTIVE_STATES.includes(s.download.status)) scheduleJobPoll(250);
+    }
+
+    if (s.integrity && !s.integrity.idle) {
+      const active = INTEGRITY_ACTIVE_STATES.includes(s.integrity.status);
+      if (active || s.integrity.id !== state.integrityUi.dismissedId) {
+        state.integrityUi.busy = active;
+        state.integrityUi.visible = true;
+        applyIntegrityJob(s.integrity);
+        if (active) scheduleIntegrityPoll(300);
+      }
+    }
+  }
+
+  function jobMessageText(job) {
+    if (!job || job.idle) return '';
+    if (job.phase === 'error') return t('job.msg.error');
+    if (job.phase === 'done') return job.gameExe ? t('job.msg.done') : t('job.msg.doneNoExe');
+    const key = 'job.msg.' + job.phase;
+    return I18N[state.lang][key] !== undefined || I18N['zh-Hant'][key] !== undefined ? t(key) : t('job.msg.prepare');
+  }
+
+  function applyJob(job) {
+    state.job = job;
+    renderVersionUi();
+    const panel = $('downloadPanel');
+    if (!job || job.idle) {
+      panel.classList.add('hidden');
+      panel.classList.remove('done', 'error');
+      updateDownloadButton();
+      return;
+    }
+    panel.classList.remove('hidden');
+    panel.classList.toggle('done', job.status === 'done');
+    panel.classList.toggle('error', job.status === 'error');
+
+    const pct = Math.max(0, Math.min(100, Math.round(Number(job.progress) || 0)));
+    $('jobPct').textContent = pct + '%';
+    $('jobBar').style.width = pct + '%';
+    const phaseKey = 'phase.' + job.phase;
+    const hasPhase = I18N[state.lang][phaseKey] !== undefined || I18N['zh-Hant'][phaseKey] !== undefined;
+    $('jobPhase').textContent = hasPhase ? t(phaseKey) : t('phase.busy');
+    $('jobPhase').className = 'phase-chip ' + (job.phase === 'done' ? 'done' : job.phase === 'error' ? 'error' : job.phase === 'install' ? 'installing' : '');
+    const titleKey = 'job.title.' + job.phase;
+    const hasTitle = I18N[state.lang][titleKey] !== undefined || I18N['zh-Hant'][titleKey] !== undefined;
+    $('jobTitle').textContent = hasTitle ? t(titleKey) : t('phase.busy');
+    $('jobMessage').textContent = jobMessageText(job);
+
+    let detail = '';
+    if (job.phase === 'download' || job.phase === 'prepare') {
+      detail = formatBytes(job.bytes || 0) + ' / ' + formatBytes(job.total || 0);
+    } else if (job.phase === 'install') {
+      detail = t('job.detail.install');
+    } else if (job.phase === 'done' && job.gameExe) {
+      detail = t('job.detail.exePrefix') + job.gameExe;
+    } else if (job.phase === 'error') {
+      detail = errorText({ code: job.errorCode, detail: job.errorDetail }) || t('job.detail.retry');
+    }
+    const versionText = job.versionId ? t('job.versionPrefix') + versionNameById(job.versionId) : '';
+    $('jobDetail').textContent = [versionText, detail].filter(Boolean).join(' · ');
+    $('jobPath').textContent = job.installPath ? t('job.pathPrefix') + job.installPath : '';
+
+    const actions = $('jobActions');
+    if (job.status === 'done') {
+      actions.classList.remove('hidden');
+      $('btnGoLaunch').setAttribute('aria-disabled', 'false');
+      $('btnOpenInstall').disabled = false;
+    } else {
+      actions.classList.add('hidden');
+    }
+    updateDownloadButton();
+  }
+
+  function scheduleJobPoll(delay) {
+    clearTimeout(state.jobTimer);
+    state.jobTimer = setTimeout(pollJob, typeof delay === 'number' ? delay : 300);
+  }
+
+  async function pollJob() {
+    const data = await callApi('downloadStatus');
+    if (!data || !data.ok) {
+      setOnline(false);
+      scheduleJobPoll(1200);
+      return;
+    }
+    const job = data.job;
+    const prev = state.job;
+    const wasDone = !!(prev && prev.status === 'done');
+    const wasError = !!(prev && prev.status === 'error');
+    applyJob(job);
+    if (job && ACTIVE_STATES.includes(job.status)) {
+      scheduleJobPoll(320);
+    } else {
+      if (job && job.status === 'done' && !wasDone) {
+        showToast(job.gameExe ? t('toast.downloadDone') : t('toast.downloadDoneNoExe'), 'success');
+      }
+      if (job && job.status === 'error' && !wasError) {
+        showToast(t('toast.downloadFailed') + errorText({ code: job.errorCode, detail: job.errorDetail }), 'error');
+      }
+      await refreshStatus(false);
+    }
+  }
+
+  function scheduleIntegrityPoll(delay) {
+    clearTimeout(state.integrityUi.timer);
+    state.integrityUi.timer = setTimeout(pollIntegrity, typeof delay === 'number' ? delay : 300);
+  }
+
+  function applyIntegrityJob(job) {
+    const ui = state.integrityUi;
+    const panel = $('integrityPanel');
+    if (!panel) return;
+    if (!job || job.idle) {
+      ui.visible = false;
+      ui.busy = false;
+      panel.classList.add('hidden');
+      panel.classList.remove('done', 'error');
+      updateGameUi();
+      updateDownloadButton();
+      return;
+    }
+    ui.job = job;
+    ui.visible = true;
+    panel.classList.remove('hidden');
+    const phase = job.phase || 'verifying';
+    const isDone = job.status === 'done' || phase === 'done';
+    const isError = job.status === 'error' || phase === 'error';
+    panel.classList.toggle('done', isDone);
+    panel.classList.toggle('error', isError);
+
+    const pct = Math.max(0, Math.min(100, Math.round(Number(job.progress) || 0)));
+    $('integrityPct').textContent = pct + '%';
+    $('integrityBar').style.width = pct + '%';
+    $('integrityPhase').textContent = t('integrity.phase.' + phase);
+    $('integrityPhase').className = 'phase-chip ' + (isDone ? 'done' : isError ? 'error' : '');
+    $('integrityTitle').textContent = t('integrity.title.' + phase);
+
+    let message;
+    if (isError) {
+      message = t('integrity.msg.error');
+    } else if (isDone) {
+      const parts = [];
+      if (job.repaired && job.baseReinstalled) {
+        parts.push(t('integrity.msg.repaired', { base: (job.baseDamagedCount || 0) + (job.baseExtraCount || 0) }));
+      }
+      if ((job.modsRestoredCount || 0) > 0 || (job.modsRemovedCount || 0) > 0) {
+        parts.push(t('integrity.msg.modsFixed', { restored: job.modsRestoredCount || 0, removed: job.modsRemovedCount || 0 }));
+      }
+      message = parts.length ? parts.join(' ') : t('integrity.msg.ok');
+    } else {
+      message = t('integrity.msg.' + phase);
+    }
+    $('integrityMessage').textContent = message;
+
+    let detail = '';
+    if (isDone) {
+      detail = t('integrity.detail.summary', {
+        version: job.version || '—',
+        checked: job.baseChecked || 0,
+        official: job.modsOfficialCount || 0,
+        saves: job.savesCount || 0
+      });
+    } else {
+      detail = t('integrity.detail.progress', { checked: job.baseChecked || 0, total: job.baseTotal || 0 });
+    }
+    $('integrityDetail').textContent = detail;
+    const dir = state.status && state.status.gameDir ? state.status.gameDir : '';
+    $('integrityPath').textContent = dir;
+
+    const report = [];
+    if (job.repaired && job.baseReinstalled) {
+      report.push(t('integrity.detail.repaired', { damaged: job.baseDamagedCount || 0, extra: job.baseExtraCount || 0 }));
+    }
+    if ((job.modsOfficialCount || 0) || (job.modsRestoredCount || 0) || (job.modsRemovedCount || 0)) {
+      report.push(t('integrity.detail.mods', {
+        official: job.modsOfficialCount || 0,
+        restored: job.modsRestoredCount || 0,
+        removed: job.modsRemovedCount || 0
+      }));
+    }
+    if (Array.isArray(job.baseDamaged) && job.baseDamaged.length) {
+      report.push(t('integrity.list.baseDamaged') + job.baseDamaged.join('、'));
+    }
+    if (Array.isArray(job.baseExtra) && job.baseExtra.length) {
+      report.push(t('integrity.list.baseExtra') + job.baseExtra.join('、'));
+    }
+    if (Array.isArray(job.modsRestored) && job.modsRestored.length) {
+      report.push(t('integrity.list.modsRestored') + job.modsRestored.join('、'));
+    }
+    if (Array.isArray(job.modsRemoved) && job.modsRemoved.length) {
+      report.push(t('integrity.list.modsRemoved') + job.modsRemoved.join('、'));
+    }
+    if (isError) {
+      report.push(errorText({ code: job.errorCode, detail: job.errorDetail }));
+    }
+    $('integrityReport').textContent = report.join('\n');
+
+    const actions = $('integrityActions');
+    if (actions) actions.classList.toggle('hidden', !(isDone || isError));
+    updateGameUi();
+    updateDownloadButton();
+  }
+
+  async function pollIntegrity() {
+    const data = await callApi('integrityStatus');
+    if (!data || !data.ok) {
+      scheduleIntegrityPoll(1200);
+      return;
+    }
+    const job = data.job;
+    const ui = state.integrityUi;
+    if (!job || job.idle) {
+      ui.busy = false;
+      applyIntegrityJob({ idle: true });
+      refreshStatus(false);
+      return;
+    }
+    const active = INTEGRITY_ACTIVE_STATES.includes(job.status);
+    ui.busy = active;
+    applyIntegrityJob(job);
+    if (active) {
+      scheduleIntegrityPoll(300);
+      return;
+    }
+    if (!ui.toastShown) {
+      ui.toastShown = true;
+      if (job.status === 'error') {
+        showToast(t('integrity.toast.failed') + errorText({ code: job.errorCode, detail: job.errorDetail }), 'error');
+      } else if (job.repaired || job.baseReinstalled || job.modsChanged) {
+        showToast(t('integrity.toast.repaired'), 'success');
+      } else {
+        showToast(t('integrity.toast.ok'), 'success');
+      }
+    }
+    await refreshStatus(false);
+  }
+
+  function openIntegrityModal() {
+    const s = state.status;
+    if (state.integrityUi.busy) return;
+    if (!s || !s.ok || !s.gameExists || !s.gameDir) {
+      showToast(t('err.NO_GAME_EXE'), 'error');
+      return;
+    }
+    $('integrityTargetPath').textContent = s.gameDir;
+    const confirmBtn = $('btnIntegrityConfirm');
+    confirmBtn.disabled = false;
+    $('btnIntegrityConfirmText').textContent = t('integrity.confirm');
+    $('integrityModal').classList.remove('hidden');
+    state.integrityUi.modalOpen = true;
+    $('btnIntegrityCancel').focus();
+  }
+
+  function closeIntegrityModal() {
+    $('integrityModal').classList.add('hidden');
+    state.integrityUi.modalOpen = false;
+  }
+
+  async function startIntegrityCheckFlow() {
+    const confirmBtn = $('btnIntegrityConfirm');
+    const confirmText = $('btnIntegrityConfirmText');
+    if (confirmBtn.disabled) return;
+    confirmBtn.disabled = true;
+    confirmText.textContent = t('integrity.starting');
+    const data = await callApi('verifyIntegrity');
+    confirmBtn.disabled = false;
+    confirmText.textContent = t('integrity.confirm');
+    if (!data.ok) {
+      showToast(t('integrity.toast.failed') + errorText(data), 'error');
+      return;
+    }
+    closeIntegrityModal();
+    const ui = state.integrityUi;
+    ui.busy = true;
+    ui.visible = true;
+    ui.toastShown = false;
+    ui.dismissedId = 0;
+    applyIntegrityJob(data.job);
+    scheduleIntegrityPoll(250);
+    refreshStatus(false);
+  }
+
+  function closeIntegrityPanel() {
+    if (state.integrityUi.busy) return;
+    clearTimeout(state.integrityUi.timer);
+    state.integrityUi.dismissedId = state.integrityUi.job ? state.integrityUi.job.id : 0;
+    state.integrityUi.visible = false;
+    const panel = $('integrityPanel');
+    panel.classList.add('hidden');
+    panel.classList.remove('done', 'error');
+    updateGameUi();
+    updateDownloadButton();
+  }
+
+  async function refreshStatus(showError) {
+    const s = await callApi('status');
+    if (s && s.ok) {
+      setOnline(true);
+      applyStatus(s);
+      return s;
+    }
+    if (state.online !== false) setOnline(false);
+    renderPackageUi();
+    renderInfoUi();
+    updateGameUi();
+    updateDownloadButton();
+    if (showError) showToast(errorText(s) || t('err.STATUS_FAILED'), 'error');
+    return null;
+  }
+
+  async function browseFolder() {
+    const btn = $('btnBrowseFolder');
+    setLabeledButtonBusy(btn, true, 'install.browse', 'install.browseBusy');
+    try {
+      const data = await callApi('pickFolder', {
+        defaultPath: $('installPath').value.trim(),
+        lang: state.lang
+      });
+      if (data.ok && data.path) {
+        $('installPath').value = data.path;
+        state.installInputDirty = true;
+      } else if (!data.cancelled) {
+        showToast(t('toast.browseFailed') + errorText(data), 'error');
+      }
+    } catch (err) {
+      showToast(t('toast.browseFailed') + (err && err.message ? err.message : String(err)), 'error');
+    } finally {
+      setLabeledButtonBusy(btn, false, 'install.browse', 'install.browseBusy');
+    }
+  }
+
+  async function startDownload() {
+    const target = $('installPath').value.trim();
+    if (!target) {
+      showToast(t('err.EMPTY_INSTALL_PATH'), 'error');
+      $('installPath').focus();
+      return;
+    }
+    const btn = $('btnStartDownload');
+    btn.disabled = true;
+    $('btnStartDownloadText').textContent = t('install.starting');
+    const spinner = btn.querySelector('.spinner');
+    if (spinner) spinner.style.display = 'inline-block';
+    const versionId = state.selectedVersion || (state.status && state.status.defaultVersionId) || 'latest';
+    const data = await callApi('startDownload', target, versionId);
+    if (!data.ok) {
+      if (data.job) applyJob(data.job);
+      showToast(t('toast.startDownloadFailed') + errorText(data), 'error');
+      await refreshStatus(false);
+      updateDownloadButton();
+      return;
+    }
+    applyJob(data.job);
+    scheduleJobPoll(120);
+  }
+
+  async function chooseGameExe() {
+    const btn = $('btnBrowseGame');
+    setLabeledButtonBusy(btn, true, 'game.browse', 'game.browseBusy');
+    try {
+      const data = await callApi('pickGame', {
+        defaultPath: $('gameExeInput').value.trim(),
+        lang: state.lang
+      });
+      if (data.ok && data.path) {
+        $('gameExeInput').value = data.path;
+        state.gameInputDirty = true;
+        const saved = await saveGame(true);
+        if (saved) showToast(t('toast.exeSelected'), 'success');
+      } else if (!data.cancelled) {
+        showToast(t('toast.exePickFailed') + errorText(data), 'error');
+      }
+    } catch (err) {
+      showToast(t('toast.exePickFailed') + (err && err.message ? err.message : String(err)), 'error');
+    } finally {
+      setLabeledButtonBusy(btn, false, 'game.browse', 'game.browseBusy');
+    }
+  }
+
+  async function saveGame(silent) {
+    const exe = $('gameExeInput').value.trim();
+    if (!exe) {
+      if (!silent) showToast(t('err.EMPTY_EXE'), 'error');
+      return false;
+    }
+    const data = await callApi('setGame', exe);
+    if (!data.ok) {
+      showToast(errorText(data), 'error');
+      return false;
+    }
+    state.gameInputDirty = false;
+    $('gameExeInput').value = data.gameExe;
+    applyStatus(data);
+    if (!silent) showToast(t('toast.exeSaved'), 'success');
+    return true;
+  }
+
+  async function launchGame() {
+    const input = $('gameExeInput');
+    const exe = input.value.trim();
+    if (!exe) {
+      showToast(t('err.EMPTY_EXE'), 'error');
+      input.focus();
+      return;
+    }
+    const s = state.status;
+    if (state.gameInputDirty || !s || s.gameExe !== exe) {
+      const saved = await saveGame(true);
+      if (!saved) return;
+    }
+    const btn = $('btnLaunch');
+    const text = $('btnLaunchText');
+    state.launching = true;
+    btn.disabled = true;
+    text.textContent = t('launch.launching');
+    const data = await callApi('launch');
+    if (data && data.ok) {
+      showToast(t('toast.launched'), 'success');
+    } else {
+      showToast(t('toast.launchFailed') + errorText(data), 'error');
+    }
+    setTimeout(() => {
+      state.launching = false;
+      text.textContent = t('launch.start');
+      updateGameUi();
+    }, 700);
+  }
+
+  function openUninstallModal() {
+    if (state.uninstalling) return;
+    const s = state.status;
+    if (!s || !s.ok || !s.uninstall || !s.uninstall.available) {
+      showToast(errorText({ code: (s && s.uninstall && s.uninstall.code) || 'NO_UNINSTALL_TARGET' }), 'error');
+      return;
+    }
+    $('uninstallTargetPath').textContent = s.uninstall.dir || '';
+    $('uninstallModal').classList.remove('hidden');
+    const cancel = $('btnUninstallCancel');
+    if (cancel) cancel.focus();
+  }
+
+  function closeUninstallModal() {
+    if (state.uninstalling) return;
+    $('uninstallModal').classList.add('hidden');
+  }
+
+  async function confirmUninstallGame() {
+    if (state.uninstalling) return;
+    const s = state.status;
+    if (!s || !s.ok || !s.uninstall || !s.uninstall.available) {
+      $('uninstallModal').classList.add('hidden');
+      showToast(errorText({ code: (s && s.uninstall && s.uninstall.code) || 'NO_UNINSTALL_TARGET' }), 'error');
+      return;
+    }
+    const confirmBtn = $('btnUninstallConfirm');
+    const cancelBtn = $('btnUninstallCancel');
+    const label = confirmBtn.querySelector('[data-i18n]');
+    state.uninstalling = true;
+    confirmBtn.disabled = true;
+    cancelBtn.disabled = true;
+    if (label) label.textContent = t('uninstall.uninstalling');
+    updateGameUi();
+    const data = await callApi('uninstallGame');
+    state.uninstalling = false;
+    confirmBtn.disabled = false;
+    cancelBtn.disabled = false;
+    if (label) label.textContent = t('uninstall.confirm');
+    $('uninstallModal').classList.add('hidden');
+    if (data && data.ok) {
+      state.gameInputDirty = false;
+      $('gameExeInput').value = '';
+      state.workshop.data = null;
+      applyStatus(data);
+      applyJob(data.download);
+      showToast(t('toast.uninstalled'), 'success');
+    } else {
+      showToast(t('toast.uninstallFailed') + errorText(data), 'error');
+      await refreshStatus(false);
+    }
+  }
+
+  function escapeHtml(value) {
+    if (value === undefined || value === null) return '';
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function localized(value) {
+    if (value === undefined || value === null) return '';
+    if (typeof value === 'string') return value;
+    if (typeof value === 'object') {
+      const order = [state.lang, 'zh-Hant', 'zh-Hans', 'en'];
+      for (const key of order) {
+        if (value[key] !== undefined && value[key] !== null && String(value[key])) return String(value[key]);
+      }
+      const keys = Object.keys(value);
+      if (keys.length) return String(value[keys[0]]);
+    }
+    return String(value);
+  }
+
+  function categoryLabel(category) {
+    const cat = category || 'other';
+    const key = 'workshop.category.' + cat;
+    const current = I18N[state.lang] || {};
+    const fallback = I18N['zh-Hant'] || {};
+    if (current[key] !== undefined || fallback[key] !== undefined) return t(key);
+    return cat;
+  }
+
+  function workshopModName(mod) {
+    return localized(mod && mod.name) || (mod && mod.id) || '';
+  }
+
+  function applyWorkshopData(data) {
+    const ws = state.workshop;
+    if (!data || !data.ok) return false;
+    ws.data = data;
+    ws.loading = false;
+    const mods = Array.isArray(data.mods) ? data.mods : [];
+    const cats = new Set(mods.map((m) => m.category || 'other'));
+    if (ws.filter !== 'all' && !cats.has(ws.filter)) ws.filter = 'all';
+    renderWorkshop();
+    return true;
+  }
+
+  async function refreshWorkshop(showSuccessToast) {
+    const ws = state.workshop;
+    if (ws.loading) return;
+    ws.loading = true;
+    if (!ws.data) renderWorkshop();
+    const data = await callApi('workshopList');
+    ws.loading = false;
+    if (data && data.ok) {
+      applyWorkshopData(data);
+      if (showSuccessToast) showToast(t('workshop.toast.updated'), 'success');
+    } else {
+      renderWorkshop();
+      if (showSuccessToast) showToast(t('workshop.toast.loadFailed') + errorText(data), 'error');
+    }
+  }
+
+  async function checkWorkshopUpdates() {
+    const btn = $('btnWorkshopUpdates');
+    if (btn) btn.disabled = true;
+    const data = await callApi('workshopCheckUpdates');
+    if (btn) btn.disabled = false;
+    if (data && data.ok) {
+      applyWorkshopData(data);
+      const updates = Number(data.updates) || 0;
+      if (updates > 0) showToast(t('workshop.toast.updatesFound', { count: updates }), 'success');
+      else showToast(t('workshop.toast.noUpdates'), 'success');
+    } else {
+      showToast(t('workshop.toast.loadFailed') + errorText(data), 'error');
+    }
+  }
+
+  async function installWorkshopMod(id) {
+    const ws = state.workshop;
+    if (ws.busyId) return;
+    const mods = (ws.data && ws.data.mods) || [];
+    const mod = mods.find((m) => m.id === id);
+    const name = mod ? workshopModName(mod) : id;
+    ws.busyId = id;
+    ws.busyAction = 'install';
+    renderWorkshop();
+    const data = await callApi('workshopInstall', id);
+    ws.busyId = '';
+    ws.busyAction = '';
+    if (data && data.ok) {
+      applyWorkshopData(data);
+      showToast(t('workshop.toast.installed', { name }), 'success');
+    } else {
+      renderWorkshop();
+      showToast(t('workshop.toast.actionFailed') + errorText(data), 'error');
+    }
+  }
+
+  async function uninstallWorkshopMod(id) {
+    const ws = state.workshop;
+    if (ws.busyId) return;
+    const mods = (ws.data && ws.data.mods) || [];
+    const mod = mods.find((m) => m.id === id);
+    const name = mod ? workshopModName(mod) : id;
+    ws.busyId = id;
+    ws.busyAction = 'uninstall';
+    renderWorkshop();
+    const data = await callApi('workshopUninstall', id);
+    ws.busyId = '';
+    ws.busyAction = '';
+    if (data && data.ok) {
+      applyWorkshopData(data);
+      showToast(t('workshop.toast.uninstalled', { name }), 'success');
+    } else {
+      renderWorkshop();
+      showToast(t('workshop.toast.actionFailed') + errorText(data), 'error');
+    }
+  }
+
+  function renderModCard(mod) {
+    const ws = state.workshop;
+    const data = ws.data || {};
+    const busy = ws.busyId === mod.id;
+    const busyAction = ws.busyAction;
+    const configured = !!data.gameConfigured;
+    const name = workshopModName(mod);
+
+    let statusClass = 'off';
+    let statusText = t('workshop.notInstalled');
+    if (mod.installed) {
+      if (mod.updateAvailable) {
+        statusClass = 'update';
+        statusText = t('workshop.updateAvailable');
+      } else {
+        statusClass = 'on';
+        statusText = mod.installedVersion ? t('workshop.installed') : t('workshop.manualInstalled');
+      }
+    } else if (!mod.packageAvailable) {
+      statusClass = 'warn';
+      statusText = t('workshop.packageMissing');
+    }
+
+    const iconText = (name.trim().charAt(0) || 'M').toUpperCase();
+    const canInstall = !!mod.packageAvailable && configured && !busy;
+    let actionsHtml = '';
+    if (!mod.installed) {
+      const label = busy && busyAction === 'install' ? t('workshop.installing') : t('workshop.install');
+      actionsHtml += '<button class="btn primary" type="button" data-mod-action="install" data-mod-id="' + escapeHtml(mod.id) + '"' + (canInstall ? '' : ' disabled') + '>' + escapeHtml(label) + '</button>';
+    } else if (mod.updateAvailable) {
+      const label = busy && busyAction === 'install' ? t('workshop.installing') : t('workshop.update');
+      actionsHtml += '<button class="btn primary" type="button" data-mod-action="install" data-mod-id="' + escapeHtml(mod.id) + '"' + (canInstall ? '' : ' disabled') + '>' + escapeHtml(label) + '</button>';
+    }
+    if (mod.installed) {
+      const label = busy && busyAction === 'uninstall' ? t('workshop.uninstalling') : t('workshop.uninstall');
+      actionsHtml += '<button class="btn ghost" type="button" data-mod-action="uninstall" data-mod-id="' + escapeHtml(mod.id) + '"' + (busy ? ' disabled' : '') + '>' + escapeHtml(label) + '</button>';
+    }
+
+    const summary = localized(mod.summary);
+    const description = localized(mod.description);
+    const changelog = localized(mod.changelog);
+    let detailsBody = '';
+    if (description) {
+      detailsBody += '<p><strong>' + escapeHtml(t('workshop.description')) + '</strong>' + escapeHtml(description) + '</p>';
+    }
+    if (changelog) {
+      detailsBody += '<p><strong>' + escapeHtml(t('workshop.changelog')) + '</strong>' + escapeHtml(changelog) + '</p>';
+    }
+    if (mod.installed && mod.installedPath) {
+      detailsBody += '<p>' + escapeHtml(t('workshop.installedPath', { path: mod.installedPath })) + '</p>';
+    }
+    if (!detailsBody) {
+      detailsBody = '<p>' + escapeHtml(summary || '') + '</p>';
+    }
+
+    const meta = [];
+    if (mod.official) meta.push('<span class="mod-pill official">' + escapeHtml(t('workshop.badge.official')) + '</span>');
+    meta.push('<span class="mod-pill">' + escapeHtml(categoryLabel(mod.category)) + '</span>');
+    meta.push('<span class="mod-pill">' + escapeHtml(t('workshop.version', { version: mod.version || '1.0.0' })) + '</span>');
+    if (mod.gameVersion) meta.push('<span class="mod-pill">' + escapeHtml(t('workshop.gameVersion', { version: mod.gameVersion })) + '</span>');
+    if (mod.format) meta.push('<span class="mod-pill">' + escapeHtml(String(mod.format).toUpperCase()) + '</span>');
+    if (mod.size) meta.push('<span class="mod-pill">' + escapeHtml(formatBytes(mod.size)) + '</span>');
+
+    return '<article class="mod-card' + (mod.installed ? ' installed' : '') + '">' +
+      '<div class="mod-card-head">' +
+        '<div class="mod-icon" aria-hidden="true">' + escapeHtml(iconText) + '</div>' +
+        '<div class="mod-title-block">' +
+          '<h4 class="mod-name">' + escapeHtml(name) + '</h4>' +
+          '<div class="mod-author">' + escapeHtml(mod.author || 'GTA-TM') + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<div class="mod-meta">' + meta.join('') + '</div>' +
+      '<p class="mod-summary">' + escapeHtml(summary) + '</p>' +
+      '<details class="mod-details">' +
+        '<summary>' + escapeHtml(t('workshop.details')) + '</summary>' +
+        '<div class="mod-details-body">' + detailsBody + '</div>' +
+      '</details>' +
+      '<div class="mod-card-foot">' + actionsHtml +
+        '<span class="status-chip ' + statusClass + '">' + escapeHtml(statusText) + '</span>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderWorkshop() {
+    const ws = state.workshop;
+    const data = ws.data;
+    const grid = $('workshopGrid');
+    const statusChip = $('workshopStatusChip');
+    const warning = $('workshopWarning');
+    const pathEl = $('workshopModsPath');
+    const filtersEl = $('workshopFilters');
+    const emptyEl = $('workshopEmpty');
+    if (!grid || !statusChip || !warning || !pathEl || !filtersEl || !emptyEl) return;
+
+    if (!data) {
+      statusChip.className = 'status-chip off';
+      statusChip.textContent = ws.loading ? t('workshop.loading') : '—';
+      warning.classList.add('hidden');
+      warning.textContent = '';
+      pathEl.textContent = t('workshop.pathFallback');
+      filtersEl.innerHTML = '';
+      grid.innerHTML = '';
+      emptyEl.textContent = t('workshop.loading');
+      emptyEl.classList.toggle('hidden', !ws.loading);
+      return;
+    }
+
+    const mods = Array.isArray(data.mods) ? data.mods : [];
+    const configured = !!data.gameConfigured;
+    statusChip.className = 'status-chip ' + (configured ? 'on' : 'off');
+    statusChip.textContent = configured
+      ? t('workshop.status.ready') + ' · ' + t('workshop.status.count', { count: mods.length })
+      : t('workshop.status.notConfigured');
+    warning.classList.toggle('hidden', configured);
+    warning.textContent = configured ? '' : t('workshop.warning.noGame');
+    pathEl.textContent = data.modsDir || t('workshop.pathFallback');
+
+    const categories = ['all'];
+    mods.forEach((m) => {
+      const c = m.category || 'other';
+      if (!categories.includes(c)) categories.push(c);
+    });
+    if (ws.filter !== 'all' && !categories.includes(ws.filter)) ws.filter = 'all';
+    filtersEl.innerHTML = categories.map((c) => {
+      const label = c === 'all' ? t('workshop.filter.all') : categoryLabel(c);
+      return '<button type="button" class="filter-chip' + (ws.filter === c ? ' active' : '') + '" data-filter="' + escapeHtml(c) + '">' + escapeHtml(label) + '</button>';
+    }).join('');
+
+    const q = (ws.search || '').trim().toLowerCase();
+    const filtered = mods.filter((m) => {
+      if (ws.filter !== 'all' && (m.category || 'other') !== ws.filter) return false;
+      if (!q) return true;
+      const haystack = [
+        workshopModName(m),
+        m.id || '',
+        m.author || '',
+        localized(m.summary),
+        localized(m.description),
+        categoryLabel(m.category)
+      ].join(' ').toLowerCase();
+      return haystack.includes(q);
+    });
+
+    grid.innerHTML = filtered.map(renderModCard).join('');
+    if (!filtered.length) {
+      emptyEl.textContent = t('workshop.empty');
+      emptyEl.classList.remove('hidden');
+    } else {
+      emptyEl.classList.add('hidden');
+    }
+  }
+
+  function rerenderForLanguage() {
+    document.documentElement.lang = state.lang;
+    document.title = t('app.title');
+    $('langSelect').value = state.lang;
+    applyI18nAttributes();
+    setPageHeader();
+    updateServiceUi();
+    renderPackageUi();
+    renderInfoUi();
+    updateGameUi();
+    updateDownloadButton();
+    renderWorkshop();
+    $('btnLaunchText').textContent = state.launching ? t('launch.launching') : t('launch.start');
+    const uninstallLabel = $('btnUninstallConfirm') ? $('btnUninstallConfirm').querySelector('[data-i18n]') : null;
+    if (uninstallLabel) uninstallLabel.textContent = state.uninstalling ? t('uninstall.uninstalling') : t('uninstall.confirm');
+    if (state.job) applyJob(state.job);
+    if (state.integrityUi.job && state.integrityUi.visible) applyIntegrityJob(state.integrityUi.job);
+    if (state.integrityUi.modalOpen) {
+      $('integrityTargetPath').textContent = state.status && state.status.gameDir ? state.status.gameDir : '—';
+      $('btnIntegrityConfirmText').textContent = t('integrity.confirm');
+    }
+  }
+
+  function applyLanguage(lang) {
+    state.lang = normalizeLang(lang);
+    rerenderForLanguage();
+  }
+
+  function loadHashView() {
+    const h = (location.hash || '').replace('#', '');
+    switchView(h === 'launch' || h === 'workshop' ? h : 'download');
+  }
+
+  function bindEvents() {
+    document.querySelectorAll('.nav-item').forEach((btn) => {
+      btn.addEventListener('click', () => switchView(btn.dataset.view));
+    });
+    $('langSelect').addEventListener('change', (e) => {
+      applyLanguage(e.target.value);
+      saveLang();
+    });
+    $('installPath').addEventListener('input', () => { state.installInputDirty = true; });
+    $('gameExeInput').addEventListener('input', () => {
+      state.gameInputDirty = true;
+      updateGameUi();
+    });
+    $('gameExeInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') launchGame();
+    });
+    $('installPath').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') startDownload();
+    });
+    $('btnBrowseFolder').addEventListener('click', browseFolder);
+    $('btnStartDownload').addEventListener('click', startDownload);
+    $('btnGoLaunch').addEventListener('click', () => switchView('launch'));
+    $('btnGoLaunch').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        switchView('launch');
+      }
+    });
+    $('btnOpenInstall').addEventListener('click', () => {
+      const p = state.job && state.job.installPath ? state.job.installPath : $('installPath').value.trim();
+      openFolder('install', p);
+    });
+    $('btnBrowseGame').addEventListener('click', chooseGameExe);
+    $('btnSaveGame').addEventListener('click', async () => { await saveGame(false); });
+    $('btnLaunch').addEventListener('click', launchGame);
+    $('btnOpenGameFolder').addEventListener('click', () => openFolder('game'));
+    $('btnUninstallGame').addEventListener('click', openUninstallModal);
+    $('btnVerifyIntegrity').addEventListener('click', openIntegrityModal);
+    $('btnIntegrityCancel').addEventListener('click', closeIntegrityModal);
+    $('btnIntegrityConfirm').addEventListener('click', startIntegrityCheckFlow);
+    $('btnIntegrityClose').addEventListener('click', closeIntegrityPanel);
+    $('integrityModal').addEventListener('click', (e) => {
+      if (e.target === $('integrityModal')) closeIntegrityModal();
+    });
+    $('btnUninstallCancel').addEventListener('click', closeUninstallModal);
+    $('btnUninstallConfirm').addEventListener('click', confirmUninstallGame);
+    $('uninstallModal').addEventListener('click', (e) => {
+      if (e.target === $('uninstallModal')) closeUninstallModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      if (!$('integrityModal').classList.contains('hidden')) closeIntegrityModal();
+      else if (!$('uninstallModal').classList.contains('hidden')) closeUninstallModal();
+    });
+    $('btnOpenLauncherFolder').addEventListener('click', () => openFolder('launcher'));
+    $('versionGrid').addEventListener('click', (e) => {
+      const card = e.target.closest('[data-version-id]');
+      if (card) selectVersion(card.dataset.versionId || '');
+    });
+    $('versionGrid').addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      const card = e.target.closest('[data-version-id]');
+      if (!card) return;
+      e.preventDefault();
+      selectVersion(card.dataset.versionId || '');
+    });
+    $('workshopSearch').addEventListener('input', (e) => {
+      state.workshop.search = e.target.value || '';
+      renderWorkshop();
+    });
+    $('btnWorkshopRefresh').addEventListener('click', () => refreshWorkshop(true));
+    $('btnWorkshopUpdates').addEventListener('click', checkWorkshopUpdates);
+    $('btnWorkshopOpenMods').addEventListener('click', () => openFolder('mods'));
+    $('workshopFilters').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-filter]');
+      if (!btn) return;
+      state.workshop.filter = btn.dataset.filter || 'all';
+      renderWorkshop();
+    });
+    $('workshopGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-mod-action]');
+      if (!btn || btn.disabled) return;
+      const id = btn.dataset.modId;
+      if (!id) return;
+      if (btn.dataset.modAction === 'install') installWorkshopMod(id);
+      else if (btn.dataset.modAction === 'uninstall') uninstallWorkshopMod(id);
+    });
+  }
+
+  async function init() {
+    state.lang = loadSavedLang();
+    bindEvents();
+    applyLanguage(state.lang);
+    loadHashView();
+    await refreshStatus(true);
+  }
+
+  window.addEventListener('hashchange', loadHashView);
+  init();
+})();
+</script>
+</body>
+</html>

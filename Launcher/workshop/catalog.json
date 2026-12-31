@@ -1,0 +1,397 @@
+{
+  "schema": 1,
+  "official": true,
+  "updatedAt": "2026-12-30",
+  "mods": [
+    {
+      "id": "nanyang-bounties",
+      "name": {
+        "zh-Hant": "南洋懸賞令",
+        "zh-Hans": "南洋悬赏令",
+        "en": "Nanyang Bounty Board"
+      },
+      "author": "GTA-TM",
+      "version": "1.0.0",
+      "category": "missions",
+      "format": "pak",
+      "file": "packages/nanyang-bounties-1.0.0.pak",
+      "summary": {
+        "zh-Hant": "三張懸賞令，三場硬仗：鐵拳、毒蛇與教父，個個帶保鏢，賞金最高 $5,000。",
+        "zh-Hans": "三张悬赏令，三场硬仗：铁拳、毒蛇与教父，个个带保镖，赏金最高 $5,000。",
+        "en": "Three bounty contracts, three hard fights: Iron Fist, Viper and the Godfather, each with bodyguards and up to a $5,000 payout."
+      },
+      "description": {
+        "zh-Hant": "在官方模組委託中心（F7）接取三張南洋懸賞令：碼頭倉庫的「鐵拳」、北巷的「毒蛇」、拍賣行後巷的「教父」。每個目標都有專屬保鏢與頭目血條，靠近後才會現身，完成即領現金，可重複挑戰刷賞金。",
+        "zh-Hans": "在官方模组委托中心（F7）接取三张南洋悬赏令：码头仓库的“铁拳”、北巷的“毒蛇”、拍卖行后巷的“教父”。每个目标都有专属保镖与头目血条，靠近后才会现身，完成即领现金，可重复挑战刷赏金。",
+        "en": "Pick up three bounty contracts from the Official Mod Mission Hub (F7): Iron Fist at the dock warehouse, Viper in the north alley, and the Godfather in the auction back alley. Each target arrives with bodyguards and a boss health bar, appears when you get close, and pays cash on completion. Replay as often as you like."
+      },
+      "screenshots": [],
+      "changelog": {
+        "zh-Hant": "1.0.0：首次上架官方模組工坊，支援一鍵安裝與卸載。",
+        "zh-Hans": "1.0.0：首次上架官方模组工坊，支持一键安装与卸载。",
+        "en": "1.0.0: First release in the Official Mod Workshop with one-click install and uninstall."
+      },
+      "gameVersion": "1.1.0+"
+    },
+    {
+      "id": "midnight-heist",
+      "name": {
+        "zh-Hant": "午夜金庫大劫案",
+        "zh-Hans": "午夜金库大劫案",
+        "en": "Midnight Vault Heist"
+      },
+      "author": "GTA-TM",
+      "version": "1.0.0",
+      "category": "missions",
+      "format": "pak",
+      "file": "packages/midnight-heist-1.0.0.pak",
+      "summary": {
+        "zh-Hant": "踩點、破解鎮政廳金庫、帶錢跑路甩掉通緝，最後回頭收拾黑吃黑的帳房先生。",
+        "zh-Hans": "踩点、破解镇政厅金库、带钱跑路甩掉通缉，最后回头收拾黑吃黑的账房先生。",
+        "en": "Case the town, crack the Town Hall vault, outrun the heat with the cash, then settle the score with a crooked accountant."
+      },
+      "description": {
+        "zh-Hant": "三階段委託：先跑三處暗號踩點（潮汐酒吧後巷、拍賣行貨運通道、鎮政廳側門）；接著在鎮政廳側門按住 E 破解金庫，拿錢後通緝升到三星並出現兩名保安，跑到東碼頭避風頭清掉警星；最後去拍賣行後巷修理黑吃黑的「帳房先生」，奪回帳本再領 $6,000。",
+        "zh-Hans": "三阶段委托：先跑三处暗号踩点（潮汐酒吧后巷、拍卖行货运通道、镇政厅侧门）；接着在镇政厅侧门按住 E 破解金库，拿钱后通缉升到三星并出现两名保安，跑到东码头避风头清掉警星；最后去拍卖行后巷修理黑吃黑的“账房先生”，夺回账本再领 $6,000。",
+        "en": "A three-stage contract: check three dead drops (Tide bar alley, auction freight lane, Town Hall side door); hold E at the Town Hall side door to crack the vault, grab the cash, then shake a 3-star wanted level and two guards by reaching the east docks clean; finally take down the crooked accountant in the auction back alley and recover the ledger for $6,000."
+      },
+      "screenshots": [],
+      "changelog": {
+        "zh-Hant": "1.0.0：首次上架官方模組工坊，支援一鍵安裝與卸載。",
+        "zh-Hans": "1.0.0：首次上架官方模组工坊，支持一键安装与卸载。",
+        "en": "1.0.0: First release in the Official Mod Workshop with one-click install and uninstall."
+      },
+      "gameVersion": "1.1.0+"
+    },
+    {
+      "id": "street-racing",
+      "name": {
+        "zh-Hant": "克頓街頭狂飆",
+        "zh-Hans": "克顿街头狂飙",
+        "en": "Croydon Street Racing"
+      },
+      "author": "GTA-TM",
+      "version": "1.0.0",
+      "category": "missions",
+      "format": "pak",
+      "file": "packages/street-racing-1.0.0.pak",
+      "summary": {
+        "zh-Hant": "三條街頭賽道任你飆：環鎮大圈、碼頭衝刺、全城折返，限時完賽獎金加碼。",
+        "zh-Hans": "三条街头赛道任你飙：环镇大圈、码头冲刺、全城折返，限时完赛奖金加码。",
+        "en": "Three street circuits to tear up: Town Loop, Docks Sprint and City Slalom — beat the clock for bonus cash."
+      },
+      "description": {
+        "zh-Hant": "在委託中心接賽後自動傳送到起點並生成一輛跑車，坐上車才開始計時。三條賽道：環鎮大圈（84 秒、獎金 $2,400）、碼頭衝刺（44 秒、獎金 $1,800）、全城折返（88 秒、獎金 $2,800）；每個檢查點都有黃色光柱與導航線，提前完賽每剩 1 秒再加獎金。第六章皮卡爾島期間不開放街頭賽。",
+        "zh-Hans": "在委托中心接赛后自动传送到起点并生成一辆跑车，坐上车才开始计时。三条赛道：环镇大圈（84 秒、奖金 $2,400）、码头冲刺（44 秒、奖金 $1,800）、全城折返（88 秒、奖金 $2,800）；每个检查点都有黄色光柱与导航线，提前完赛每剩 1 秒再加奖金。第六章皮卡尔岛期间不开放街头赛。",
+        "en": "Accepting a race teleports you to the start line and spawns a sports car; the clock starts when you get in. Three circuits: Town Loop (84s, $2,400), Docks Sprint (44s, $1,800), City Slalom (88s, $2,800). Each checkpoint has an amber beacon and route guidance, and every second left on the clock adds bonus cash. Unavailable on Picard Island during Chapter 6."
+      },
+      "screenshots": [],
+      "changelog": {
+        "zh-Hant": "1.0.0：首次上架官方模組工坊，支援一鍵安裝與卸載。",
+        "zh-Hans": "1.0.0：首次上架官方模组工坊，支持一键安装与卸载。",
+        "en": "1.0.0: First release in the Official Mod Workshop with one-click install and uninstall."
+      },
+      "gameVersion": "1.1.0+"
+    },
+    {
+      "id": "zombie-siege",
+      "name": {
+        "zh-Hant": "黑潮屍潮",
+        "zh-Hans": "黑潮尸潮",
+        "en": "Black Tide Outbreak"
+      },
+      "author": "GTA-TM",
+      "version": "1.0.0",
+      "category": "missions",
+      "format": "pak",
+      "file": "packages/zombie-siege-1.0.0.pak",
+      "summary": {
+        "zh-Hant": "碼頭、拍賣行、拍賣行後巷三場屍潮防守戰，打退一波波感染者，最後還有 900 血屍王。",
+        "zh-Hans": "码头、拍卖行、拍卖行后巷三场尸潮防守战，打退一波波感染者，最后还有 900 血尸王。",
+        "en": "Three outbreak survival contracts at the docks, auction house and back alley — waves of infected, capped by a 900 HP Outbreak King."
+      },
+      "description": {
+        "zh-Hant": "三場屍潮委託：碼頭 3 波（$3,400）、拍賣行 3 波（$4,800）、拍賣行後巷 4 波加 900 血屍王（$7,800）。敵人被「黑潮」感染後只會近戰撲咬、不會開槍，每波之間會替你回 15 點生命，清完最後一波領大獎。屍群會隨波數變壯，屍王體型更大並帶著紅色警告圈。",
+        "zh-Hans": "三场尸潮委托：码头 3 波（$3,400）、拍卖行 3 波（$4,800）、拍卖行后巷 4 波加 900 血尸王（$7,800）。敌人被“黑潮”感染后只会近战扑咬、不会开枪，每波之间会替你回 15 点生命，清完最后一波领大奖。尸群会随波数变壮，尸王体型更大并带着红色警告圈。",
+        "en": "Three outbreak contracts: Docks 3 waves ($3,400), Auction House 3 waves ($4,800), and Auction Back Alley 4 waves plus a 900 HP Outbreak King ($7,800). Infected enemies only lunge and bite in melee and never shoot; you recover 15 HP between waves. Later waves are tougher, and the King is larger with a red warning ring."
+      },
+      "screenshots": [],
+      "changelog": {
+        "zh-Hant": "1.0.0：首次上架官方模組工坊，支援一鍵安裝與卸載。",
+        "zh-Hans": "1.0.0：首次上架官方模组工坊，支持一键安装与卸载。",
+        "en": "1.0.0: First release in the Official Mod Workshop with one-click install and uninstall."
+      },
+      "gameVersion": "1.1.0+"
+    },
+    {
+      "id": "demolition-crew",
+      "name": {
+        "zh-Hant": "爆破狂人",
+        "zh-Hans": "爆破狂人",
+        "en": "Demolition Crew"
+      },
+      "author": "GTA-TM",
+      "version": "1.0.0",
+      "category": "missions",
+      "format": "pak",
+      "file": "packages/demolition-crew-1.0.0.pak",
+      "summary": {
+        "zh-Hant": "拿著炸藥在鎮上到處安裝，點火後在倒數時間內逃離引爆區，還有黑潮幫守衛出來阻撓。",
+        "zh-Hans": "拿着炸药在镇上到处安装，点火后在倒数时间内逃离引爆区，还有黑潮帮守卫出来阻挠。",
+        "en": "Plant charges all over town, light the fuse, clear the blast zone before the clock runs out — and deal with Black Tide guards."
+      },
+      "description": {
+        "zh-Hant": "三張拆除委託：碼頭倉庫 3 枚炸藥（$2,200）、北後巷 4 枚（$3,400）、全城精華區 5 枚（$5,200）。進入光柱按住 E 安裝，全部裝好後引信點燃，倒數歸零會連環大爆炸；北後巷每裝 2 枚、全城區每裝 1 枚或 3 枚都會引來黑潮幫守衛。炸藥有衝擊波與震動，離太近會被波及，點火後至少遠離爆破點 20 公尺。",
+        "zh-Hans": "三张拆除委托：码头仓库 3 枚炸药（$2,200）、北后巷 4 枚（$3,400）、全城精华区 5 枚（$5,200）。进入光柱按住 E 安装，全部装好后引信点燃，倒数归零会连环大爆炸；北后巷每装 2 枚、全城区每装 1 枚或 3 枚都会引来黑潮帮守卫。炸药有冲击波与震动，离太近会被波及，点火后至少远离爆破点 20 米。",
+        "en": "Three demolition contracts: Docks 3 charges ($2,200), North Alley 4 charges ($3,400) and City Core 5 charges ($5,200). Hold E in the beacon to plant each charge; once all are placed the fuses light and blow in sequence. Black Tide guards show up at set milestones. Blasts have shockwaves and shake — keep at least 20m clear once the fuses are lit."
+      },
+      "screenshots": [],
+      "changelog": {
+        "zh-Hant": "1.0.0：首次上架官方模組工坊，支援一鍵安裝與卸載。",
+        "zh-Hans": "1.0.0：首次上架官方模组工坊，支持一键安装与卸载。",
+        "en": "1.0.0: First release in the Official Mod Workshop with one-click install and uninstall."
+      },
+      "gameVersion": "1.1.0+"
+    },
+    {
+      "id": "super-powers",
+      "name": {
+        "zh-Hant": "超能覺醒",
+        "zh-Hans": "超能觉醒",
+        "en": "Awakened Powers"
+      },
+      "author": "GTA-TM",
+      "version": "1.0.0",
+      "category": "fun",
+      "format": "pak",
+      "file": "packages/super-powers-1.0.0.pak",
+      "summary": {
+        "zh-Hant": "Z 雷霆震擊範圍清場、X 反重力超級跳、C 納米修復回血回甲，三個技能都有冷卻顯示。",
+        "zh-Hans": "Z 雷霆震击范围清场、X 反重力超级跳、C 纳米修复回血回甲，三个技能都有冷却显示。",
+        "en": "Z Thunder Storm clears a 14m area, X anti-gravity super jump, C Nanite Repair heals and restores armor — all with cooldown HUD."
+      },
+      "description": {
+        "zh-Hant": "不用進選單，遊戲中直接按：Z 釋放雷霆震擊，14 公尺內敵人受 180 傷害並消掉一顆通緝星，冷卻 6 秒；X 反重力超級跳，一口氣跳超高，冷卻 1.5 秒；C 納米修復，生命 +60、護甲 +40，冷卻 18 秒。HUD 左側有技能列會即時顯示三個技能的冷卻狀態。",
+        "zh-Hans": "不用进菜单，游戏中直接按：Z 释放雷霆震击，14 米内敌人受 180 伤害并消掉一颗通缉星，冷却 6 秒；X 反重力超级跳，一口气跳超高，冷却 1.5 秒；C 纳米修复，生命 +60、护甲 +40，冷却 18 秒。HUD 左侧有技能列会实时显示三个技能的冷却状态。",
+        "en": "No menus needed — use abilities straight from gameplay: Z casts Thunder Storm, dealing 180 damage to enemies within 14m and removing one wanted star (6s cooldown); X launches an anti-gravity super jump (1.5s cooldown); C triggers Nanite Repair for +60 HP and +40 armor (18s cooldown). A HUD row shows all three cooldowns live."
+      },
+      "screenshots": [],
+      "changelog": {
+        "zh-Hant": "1.0.0：首次上架官方模組工坊，支援一鍵安裝與卸載。",
+        "zh-Hans": "1.0.0：首次上架官方模组工坊，支持一键安装与卸载。",
+        "en": "1.0.0: First release in the Official Mod Workshop with one-click install and uninstall."
+      },
+      "gameVersion": "1.1.0+"
+    },
+    {
+      "id": "chaos-city",
+      "name": {
+        "zh-Hant": "混亂都市",
+        "zh-Hans": "混乱都市",
+        "en": "Chaos City"
+      },
+      "author": "GTA-TM",
+      "version": "1.0.1",
+      "category": "fun",
+      "format": "pak",
+      "file": "packages/chaos-city-1.0.1.pak",
+      "summary": {
+        "zh-Hant": "每 16～26 秒隨機發生都市混亂：金幣空投、隕石天降、黑潮幫突擊隊，F6 可開關。",
+        "zh-Hans": "每 16～26 秒随机发生都市混乱：金币空投、陨石天降、黑潮帮突击队，F6 可开关。",
+        "en": "A random city event every 16–26 seconds: supply drops, meteor strikes and Black Tide hit squads. Press F6 to toggle."
+      },
+      "description": {
+        "zh-Hant": "開啟後每隔一段時間隨機觸發事件：金色光柱空投補給（限時 60 秒內拾取，隨機獲得 $1,500、補滿生命護甲彈藥或一輛跑車）、紅色警示圈隕石天降（2.8 秒預警後範圍爆炸，會傷到玩家也會炸倒敵人）、黑潮幫 3～4 人突擊隊。F6 一鍵開關，HUD 左側顯示開關狀態與下次事件倒數。室內場景會自動暫停觸發。",
+        "zh-Hans": "开启后每隔一段时间随机触发事件：金色光柱空投补给（限时 60 秒内拾取，随机获得 $1,500、补满生命护甲弹药或一辆跑车）、红色警示圈陨石天降（2.8 秒预警后范围爆炸，会伤到玩家也会炸倒敌人）、黑潮帮 3～4 人突击队。F6 一键开关，HUD 左侧显示开关状态与下次事件倒数。室内场景会自动暂停触发。",
+        "en": "While enabled, random events fire on a 16–26s timer: a gold-beacon supply drop (grab within 60s for $1,500, a full health/armor/ammo refill, or a free sports car), a meteor strike marked by a pulsing red ring with a 2.8s warning (hurts enemies and nearby players), or a 3–4 man Black Tide hit squad. F6 toggles it on/off; the HUD shows status and the next-event countdown. Events pause indoors."
+      },
+      "screenshots": [],
+      "changelog": {
+        "zh-Hant": "1.0.1：修正 F6 開關在鍵盤事件下無反應的問題，並適配 v1.1.0、v1.1.5 與 v1.2.0。",
+        "zh-Hans": "1.0.1：修正 F6 开关在键盘事件下无反应的问题，并适配 v1.1.0、v1.1.5 与 v1.2.0。",
+        "en": "1.0.1: Fixed F6 not toggling on real keyboard events; compatible with v1.1.0, v1.1.5 and v1.2.0."
+      },
+      "gameVersion": "1.1.0+"
+    },
+    {
+      "id": "bodyguard-squad",
+      "name": {
+        "zh-Hant": "黑潮保鑣",
+        "zh-Hans": "黑潮保镖",
+        "en": "Black Tide Bodyguards"
+      },
+      "author": "GTA-TM",
+      "version": "1.0.0",
+      "category": "fun",
+      "format": "pak",
+      "file": "packages/bodyguard-squad-1.0.0.pak",
+      "summary": {
+        "zh-Hant": "兩名持槍保鑣「阿虎」「阿豹」全程跟隨，自動射擊 26 公尺內的敵人，H 鍵切換跟隨或待命。",
+        "zh-Hans": "两名持枪保镖“阿虎”“阿豹”全程跟随，自动射击 26 米内的敌人，H 键切换跟随或待命。",
+        "en": "Two armed bodyguards, Tiger and Leopard, follow you and auto-fire on enemies within 26m. Press H to switch follow/hold."
+      },
+      "description": {
+        "zh-Hant": "進入遊戲後自動生成兩名持槍保鑣跟在你身後，你開車時他們會快速跟上（距離超過 10 公尺會直接出現在車旁）。附近 26 公尺內有敵人時自動開火，每發約 17～23 傷害，擊倒敵人照樣算你的賞金與擊殺。按 H 可切換「跟隨 / 待命」。室內場景會自動迴避，不影響任務。",
+        "zh-Hans": "进入游戏后自动生成两名持枪保镖跟在你身后，你开车时他们会快速跟上（距离超过 10 米会直接出现在车旁）。附近 26 米内有敌人时自动开火，每发约 17～23 伤害，击倒敌人照样算你的赏金与击杀。按 H 可切换“跟随 / 待命”。室内场景会自动回避，不影响任务。",
+        "en": "Two armed bodyguards spawn behind you when you enter gameplay. While you drive they keep up and teleport beside the car if they fall more than 10m behind. They automatically fire at enemies within 26m for about 17–23 damage per shot, and their kills still pay you the bounty and count as your kills. Press H to switch between FOLLOW and HOLD. They stay out of interiors and never interfere with missions."
+      },
+      "screenshots": [],
+      "changelog": {
+        "zh-Hant": "1.0.0：首次上架官方模組工坊，支援一鍵安裝與卸載。",
+        "zh-Hans": "1.0.0：首次上架官方模组工坊，支持一键安装与卸载。",
+        "en": "1.0.0: First release in the Official Mod Workshop with one-click install and uninstall."
+      },
+      "gameVersion": "1.1.0+"
+    },
+    {
+      "id": "turbo-garage",
+      "name": {
+        "zh-Hant": "極速車庫",
+        "zh-Hans": "极速车库",
+        "en": "Turbo Garage"
+      },
+      "author": "GTA-TM",
+      "version": "1.0.0",
+      "category": "fun",
+      "format": "pak",
+      "file": "packages/turbo-garage-1.0.0.pak",
+      "summary": {
+        "zh-Hant": "B 鍵切換六種車型、F8 直接召喚到面前，開車按住 Shift 噴氮氣直衝 46 速度上限。",
+        "zh-Hans": "B 键切换六种车型、F8 直接召唤到面前，开车按住 Shift 喷氮气直冲 46 速度上限。",
+        "en": "B cycles six vehicle models, F8 summons the selected car in front of you, and holding Shift while driving fires nitro up to speed 46."
+      },
+      "description": {
+        "zh-Hant": "按 B 在跑車、豪華 SUV、皮卡、廂型車、計程車、掀背車之間切換，HUD 左側會顯示目前車型；按 F8 在面前安全位置召喚所選車輛（最多保留 6 輛，舊車自動清除）。開車時按住 Shift（加 W 更順）噴射氮氣，車尾會出現藍色火焰，最高時速拉到 46，仍然有完整碰撞判定。",
+        "zh-Hans": "按 B 在跑车、豪华 SUV、皮卡、厢型车、出租车、掀背车之间切换，HUD 左侧会显示目前车型；按 F8 在面前安全位置召唤所选车辆（最多保留 6 辆，旧车自动清除）。开车时按住 Shift（加 W 更顺）喷射氮气，车尾会出现蓝色火焰，最高时速拉到 46，仍然有完整碰撞判定。",
+        "en": "Press B to cycle between Sports Coupe, Luxury SUV, Pickup, Van, Taxi and Hatchback — the HUD shows the current model. Press F8 to summon the selected vehicle at a safe spot in front of you (up to 6 kept; oldest cleared). Hold Shift while driving (best with W) to fire blue nitro flames and push top speed to 46, with full collision checks still active."
+      },
+      "screenshots": [],
+      "changelog": {
+        "zh-Hant": "1.0.0：首次上架官方模組工坊，支援一鍵安裝與卸載。",
+        "zh-Hans": "1.0.0：首次上架官方模组工坊，支持一键安装与卸载。",
+        "en": "1.0.0: First release in the Official Mod Workshop with one-click install and uninstall."
+      },
+      "gameVersion": "1.1.0+"
+    },
+    {
+      "id": "grapple-hero",
+      "name": {
+        "zh-Hant": "鉤爪飛俠",
+        "zh-Hans": "钩爪飞侠",
+        "en": "Grapple Hero"
+      },
+      "author": "GTA-TM",
+      "version": "1.0.0",
+      "category": "fun",
+      "format": "pak",
+      "file": "packages/grapple-hero-1.0.0.pak",
+      "summary": {
+        "zh-Hant": "按 T 朝準星方向射出鉤爪，抓住 42 公尺內的建築並沿拋物線飛過去，冷卻 0.8 秒。",
+        "zh-Hans": "按 T 朝准星方向射出钩爪，抓住 42 米内的建筑并沿抛物线飞过去，冷却 0.8 秒。",
+        "en": "Press T to fire a grapple along your crosshair, latch onto buildings within 42m and zip across in a smooth arc. 0.8s cooldown."
+      },
+      "description": {
+        "zh-Hant": "對準任何建築牆面或屋頂按 T，鉤爪會沿鏡頭準星射線找最近的碰撞體，找到安全落點後用 0.42～0.62 秒的拋物線把你拉過去，帶青色繩索、落點光環與著陸提示。沒有可抓目標、距離太近或落點被擋會有提示，冷卻 0.8 秒；室內與開車時無法使用。",
+        "zh-Hans": "对准任何建筑墙面或屋顶按 T，钩爪会沿镜头准星射线找最近的碰撞体，找到安全落点后用 0.42～0.62 秒的抛物线把你拉过去，带青色绳索、落点光环与着陆提示。没有可抓目标、距离太近或落点被挡会有提示，冷却 0.8 秒；室内与开车时无法使用。",
+        "en": "Aim at any wall or rooftop and press T. The grapple raycasts along the camera crosshair for the nearest collider, finds a safe landing spot, and pulls you across on a 0.42–0.62s arc with a cyan rope and impact ring. You get feedback if there is no target, the wall is too close or the landing is blocked. 0.8s cooldown; unavailable indoors or in a vehicle."
+      },
+      "screenshots": [],
+      "changelog": {
+        "zh-Hant": "1.0.0：首次上架官方模組工坊，支援一鍵安裝與卸載。",
+        "zh-Hans": "1.0.0：首次上架官方模组工坊，支持一键安装与卸载。",
+        "en": "1.0.0: First release in the Official Mod Workshop with one-click install and uninstall."
+      },
+      "gameVersion": "1.1.0+"
+    },
+    {
+      "id": "spiderman",
+      "name": {
+        "zh-Hant": "蜘蛛俠",
+        "zh-Hans": "蜘蛛侠",
+        "en": "Spider-Man"
+      },
+      "author": "GTA-TM",
+      "version": "1.0.1",
+      "category": "fun",
+      "format": "pak",
+      "file": "packages/spiderman-1.0.1.pak",
+      "summary": {
+        "zh-Hant": "武器店買蜘蛛發射器、裁縫鋪買蜘蛛戰衣，穿上後右鍵蛛絲飛盪、纏住敵人，直接化身蜘蛛俠。",
+        "zh-Hans": "武器店买蜘蛛发射器、裁缝铺买蜘蛛战衣，穿上后右键蛛丝飞荡、缠住敌人，直接化身蜘蛛侠。",
+        "en": "Buy the Web-Shooter at the armory and the Spider Suit at the tailor, then right-click to web-swing and web up enemies as Spider-Man."
+      },
+      "description": {
+        "zh-Hant": "先到克頓武器店，切到新的「蜘蛛裝備」分頁，花 $350 買下「蜘蛛發射器」；接著去金剪刀裁縫舖，在任一主角頁面花 $480 買並穿上「蜘蛛戰衣 · 紅藍」。戰衣是紅藍配色，附全罩式紅色面罩、白色蛛眼、胸口與背後黑蜘蛛徽記。兩樣都具備後，遊戲中按滑鼠右鍵：對準敵人會射出蛛絲造成傷害並把對方纏住定身 3.2 秒（頭目 1.6 秒），對準牆面或屋頂則蛛絲飛盪，46 公尺內都能拉過去，沒有冷卻，落地後可以立刻再按右鍵繼續蕩。每次開新存檔，所有服裝與蜘蛛戰衣都會回到初始狀態，不會繼承舊存檔的衣服；舊存檔本身仍保留自己的服裝。",
+        "zh-Hans": "先到克顿武器店，切到新的“蜘蛛装备”分页，花 $350 买下“蜘蛛发射器”；接着去金剪刀裁缝铺，在任一主角页面花 $480 买并穿上“蜘蛛战衣 · 红蓝”。战衣是红蓝配色，附全罩式红色面罩、白色蛛眼、胸口与背后黑蜘蛛徽记。两样都具备后，游戏中按鼠标右键：对准敌人会射出蛛丝造成伤害并把对方缠住定身 3.2 秒（头目 1.6 秒），对准墙面或屋顶则蛛丝飞荡，46 米内都能拉过去，没有冷却，落地后可以立刻再按右键继续荡。每次开新存档，所有服装与蜘蛛战衣都会回到初始状态，不会继承旧存档的衣服；旧存档本身仍保留自己的服装。",
+        "en": "Head to Croydon Armory and open the new Spider Gear tab to buy the Spider Web-Shooter for $350. Then visit Golden Scissors Tailor and buy the Spider Suit · Red & Blue for $480 on any hero page. The suit has red-and-blue colors, a full red mask, white web lenses and a black spider emblem on the chest and back. Once you own both, right-click in game: aiming at an enemy fires a web shot for 28 damage and cocoons them for 3.2s (1.6s on bosses); aiming at a wall or rooftop web-swings you up to 46m with no cooldown — press right-click again right after landing to keep swinging. Every new save starts with fresh default outfits and no inherited clothes or Spider Suit from old saves; existing saves keep their own outfits."
+      },
+      "screenshots": [],
+      "changelog": {
+        "zh-Hant": "1.0.1：刪除蛛絲飛盪冷卻，落地即可立刻再蕩；每個新存檔的服裝與蜘蛛戰衣從頭開始，不再繼承舊存檔衣服。",
+        "zh-Hans": "1.0.1：删除蛛丝飞荡冷却，落地即可立刻再荡；每个新存档的服装与蜘蛛战衣从头开始，不再继承旧存档衣服。",
+        "en": "1.0.1: Removed the web-swing cooldown so you can swing again right after landing; new saves now start with fresh default outfits and no inherited clothes or Spider Suit from old saves."
+      },
+      "gameVersion": "1.1.0+"
+    },
+    {
+      "id": "gfx-ultra-filmic",
+      "name": {
+        "zh-Hant": "原生畫質升級・Filmic Ultra",
+        "zh-Hans": "原生画质升级・Filmic Ultra",
+        "en": "Native Graphics Upgrade · Filmic Ultra"
+      },
+      "author": "GTA-TM",
+      "version": "1.0.0",
+      "category": "graphics",
+      "format": "pak",
+      "file": "packages/gfx-ultra-filmic-1.0.0.pak",
+      "summary": {
+        "zh-Hant": "三層 HDR 泛光、FXAA、電影級調色與更強濕路反射的原生畫質補丁。",
+        "zh-Hans": "三层 HDR 泛光、FXAA、电影级调色与更强湿路反射的原生画质补丁。",
+        "en": "Native graphics patch with 3-layer HDR bloom, FXAA, cinematic color grading, and stronger wet-road reflections."
+      },
+      "description": {
+        "zh-Hant": "第一次安裝時會把原生畫質預設拉到「極端」；之後在遊戲設定裡調過的畫質、光影、陰影與後處理開關都會記住，補丁不會強制覆蓋。內含三層 HDR 泛光、電影級鏡頭光斑、FXAA 抗鋸齒、輕微色散、S 曲線對比、分離色調、更強的 SSAO 環境光遮蔽與濕路反射。",
+        "zh-Hans": "第一次安装时会把原生画质默认拉到“极端”；之后在游戏设置里调过的画质、光影、阴影和后处理开关都会记住，补丁不会强制覆盖。内含三层 HDR 泛光、电影级镜头光斑、FXAA 抗锯齿、轻微色散、S 曲线对比、分离色调、更强的 SSAO 环境光遮蔽与湿路反射。",
+        "en": "On first install, native graphics defaults are raised to Extreme. Any graphics, lighting, shadow, or post-processing changes you make in game settings are remembered afterwards. Includes 3-layer HDR bloom, cinematic lens flare, FXAA, subtle chromatic aberration, S-curve contrast, split toning, stronger SSAO, and wet-road reflections."
+      },
+      "changelog": {
+        "zh-Hant": "1.0.0：首次上架官方模組工坊，支援一鍵安裝與卸載。",
+        "zh-Hans": "1.0.0：首次上架官方模组工坊，支持一键安装与卸载。",
+        "en": "1.0.0: First release in the Official Mod Workshop with one-click install and uninstall."
+      },
+      "screenshots": [],
+      "gameVersion": "1.1.0+"
+    },
+    {
+      "id": "example_mod",
+      "name": {
+        "zh-Hant": "範例模組 Example Mod",
+        "zh-Hans": "示例模组 Example Mod",
+        "en": "Example Mod"
+      },
+      "author": "GTA-TM",
+      "version": "1.0.0",
+      "category": "example",
+      "format": "pak",
+      "file": "packages/example_mod-1.0.0.pak",
+      "summary": {
+        "zh-Hant": "無害的官方範例模組，只在主控台輸出載入與遊戲就緒訊息。",
+        "zh-Hans": "无害的官方示例模组，只在控制台输出加载与游戏就绪消息。",
+        "en": "A harmless official sample mod that only logs load and game-ready messages to the console."
+      },
+      "description": {
+        "zh-Hant": "用來測試模組工坊安裝流程與遊戲「設定 → 模組」開關。載入後會在 console 印出 [ExampleMod] 訊息，不會修改存檔或遊戲資料。",
+        "zh-Hans": "用来测试模组工坊安装流程与游戏“设置 → 模组”开关。加载后会在 console 输出 [ExampleMod] 消息，不会修改存档或游戏数据。",
+        "en": "Use this to test the workshop install flow and the in-game Settings → Mods switch. It prints [ExampleMod] messages to the console and does not modify saves or game data."
+      },
+      "changelog": {
+        "zh-Hant": "1.0.0：首次上架官方模組工坊，作為安裝與開關測試用的範例。",
+        "zh-Hans": "1.0.0：首次上架官方模组工坊，作为安装与开关测试用的示例。",
+        "en": "1.0.0: First release in the Official Mod Workshop as an install and toggle test sample."
+      },
+      "screenshots": [],
+      "gameVersion": "1.1.0+"
+    }
+  ]
+}
